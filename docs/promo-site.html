@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>promo site</title>
+<link rel="stylesheet" href="../assets/mihrab-prayer.css">
+<style>
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#faf8f3;color:#14231e}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:#fff;border-bottom:1px solid #e6e1d6}
+.nav b{font-size:20px;color:#0f6e56}.nav span{font-size:14px;color:#5a6a64;margin-left:22px}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 40px}
+h1{font-size:34px;margin:0 0 6px}p.lead{margin:0 0 4px;color:#5a6a64;font-size:16px}
+</style></head><body>
+<div class="nav"><b>Green Valley Islamic Center</b><div><span>Home</span><span>Programs</span><span>Donate</span><span>Contact</span></div></div>
+<div class="wrap"><h1>Today's prayer times</h1><p class="lead">Updated automatically for Istanbul.</p>
+<div data-sc='{"city":"Istanbul","country":"TR","lat":"41.0082","lng":"28.9784","elev":"39","tz":"Europe/Istanbul","lang":"en","theme":"light","layout":"wide"}'></div>
+</div>
+<script>
+/* Mirrors mihrab_prayer_shortcode() in mihrab-prayer-times.php */
+(function () {
+  var L = {
+    ar: { fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء', next:'الصلاة القادمة', region:'مواقيت الصلاة', nojs:'فعّل JavaScript لعرض مواقيت الصلاة.' },
+    en: { fajr:'Fajr', sunrise:'Sunrise', dhuhr:'Dhuhr', asr:'Asr', maghrib:'Maghrib', isha:'Isha', next:'Next prayer', region:'Prayer times', nojs:'Enable JavaScript to see prayer times.' }
+  };
+  var mark = '<img src="../assets/logo.svg" alt="" width="40" height="40">';
+  document.querySelectorAll('[data-sc]').forEach(function (host) {
+    var a = JSON.parse(host.getAttribute('data-sc')), l = L[a.lang];
+    var rows = ['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(function (k) {
+      return '<li data-key="' + k + '" class="' + (k === 'sunrise' ? 'is-sunrise' : '') + '"><span class="mihrab-pt__name"><span class="mihrab-pt__dot" aria-hidden="true"></span>' + l[k] + '</span><span class="mihrab-pt__time"><span class="mihrab-pt__skel" aria-hidden="true"></span></span></li>';
+    }).join('');
+    host.outerHTML = '<div class="mihrab-pt" role="region" aria-label="' + l.region + '" aria-busy="true" data-state="' + (a.noinit ? 'demo-loading' : 'loading') + '" dir="' + (a.lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + a.lang + '" data-lang="' + a.lang + '" data-theme="' + a.theme + '" data-width="' + (a.layout || 'auto') + '" data-city="' + a.city + '" data-country="' + a.country + '" data-lat="' + a.lat + '" data-lng="' + a.lng + '" data-elev="' + a.elev + '" data-tz="' + a.tz + '">' +
+      '<div class="mihrab-pt__card"><div class="mihrab-pt__hero"><div class="mihrab-pt__head"><span class="mihrab-pt__mark" aria-hidden="true">' + mark + '</span><div class="mihrab-pt__place"><strong class="mihrab-pt__city">' + a.city + '</strong><span class="mihrab-pt__date"></span></div></div>' +
+      '<div class="mihrab-pt__next" aria-live="polite"><div><span class="mihrab-pt__next-label">' + l.next + '</span><strong class="mihrab-pt__next-name"><span class="mihrab-pt__skel mihrab-pt__skel--wide" aria-hidden="true"></span></strong><span class="mihrab-pt__next-at"></span></div><div class="mihrab-pt__count-wrap"><span class="mihrab-pt__countdown" role="timer"></span></div></div></div>' +
+      '<ul class="mihrab-pt__list">' + rows + '</ul><p class="mihrab-pt__error" role="alert">' + l.nojs + '</p>' +
+      '<div class="mihrab-pt__foot"><a href="https://mihrabhub.com" target="_blank" rel="noopener">Powered by Mihrab Prayer - mihrabhub.com</a></div></div></div>';
+  });
+})();
+</script>
+<script src="../assets/prayer-engine.js"></script>
+<script src="../assets/mihrab-prayer.js"></script>
+</body></html>

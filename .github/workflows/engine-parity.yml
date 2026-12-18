@@ -1,0 +1,29 @@
+name: Engine parity
+
+# Checks that assets/prayer-engine.js gives exactly the times of the mihrab-prayer library.
+# Runs on every push and pull request, and weekly so a new library release is noticed
+# even when this plugin has not changed.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Against the copy kept in this repository
+        run: node tests/engine-parity.cjs tests/golden.json
+      - name: Against the latest mihrab-prayer library
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/mihrabhub/mihrab-prayer/main/data/golden.json -o /tmp/upstream-golden.json
+          node tests/engine-parity.cjs /tmp/upstream-golden.json

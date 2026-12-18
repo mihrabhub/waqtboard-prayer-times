@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mihrab mosque screen — preview</title>
+<!-- Offline preview of the standalone page (?mihrab-screen=1).
+     URL parameters: demo=normal|adhan|iqama|blackout, mode=mosque|display, blackout=off, blackout_minutes=20,15,15,10,15, lang=ar|en, news=a|b, bg=<image url>, mosque=..., scale=large -->
+<link rel="stylesheet" href="../assets/mihrab-screen.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+</head>
+<body>
+<div id="host"></div>
+<script>
+/* Mirrors mihrab_screen_markup() in includes/mosque-screen.php */
+(function () {
+  var p = new URLSearchParams(location.search);
+  var lang = p.get('lang') || 'ar';
+  function load(code) { var x = new XMLHttpRequest(); x.open('GET', '../languages/' + code + '.json', false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : {}; }
+  var T = Object.assign(load('en'), load(lang));
+  var ar = lang === 'ar';
+  // Preview only: now=2026-12-18T20:30 fixes the clock (local time of the page) for testing.
+  if (p.get('now')) { var fixed = new Date(p.get('now')).getTime(), start = Date.now(), realNow = Date.now; Date.now = function () { return fixed + (realNow() - start); }; }
+  var cfg = {
+    lang: lang, i18n: T, city: ar ? 'إسطنبول' : 'Istanbul', country: 'TR', lat: 41.0082, lng: 28.9784, elev: 39, tz: 'Europe/Istanbul',
+    mosque: p.has('mosque') ? p.get('mosque') : '',
+    title: '',
+    iqama: { fajr: 20, dhuhr: 15, asr: 15, maghrib: 10, isha: 15 },
+    mode: p.get('mode') === 'display' ? 'display' : 'mosque',
+    blackout: p.get('blackout') !== 'off', blackoutMinutes: p.get('blackout_minutes') || 15, fridayMinutes: 45,
+    news: (p.get('news') || '').split('|'), newsSpeed: 60,
+    background: p.get('bg') || '', overlay: p.has('overlay') ? parseFloat(p.get('overlay')) : 0.65, scale: p.get('scale') || 'normal', iqamaMessageSeconds: 60, wakeLock: false,
+    hijriOffset: parseInt(p.get('hijri') || '0', 10),
+    demo: p.get('demo') || ''
+  };
+  var N = {}; ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function (k) { N[k] = T[k]; });
+  var tiles = Object.keys(N).map(function (k) {
+    var iq = k === 'sunrise' ? '<span class="mihrab-screen__iq" hidden>&nbsp;</span>' : '<span class="mihrab-screen__iq">' + T.iqama + ' <span class="mihrab-screen__iqama">--:--</span></span>';
+    return '<div class="mihrab-screen__tile' + (k === 'sunrise' ? ' is-sunrise' : '') + '" data-key="' + k + '"><span class="mihrab-screen__tile-name">' + N[k] + '</span><span class="mihrab-screen__adhan">--:--</span>' + iq + '</div>';
+  }).join('');
+  var el = document.createElement('div');
+  el.className = 'mihrab-screen is-standalone' + (cfg.background ? ' has-image' : '');
+  el.setAttribute('data-state', 'loading'); el.dir = T.dir === 'rtl' ? 'rtl' : 'ltr'; document.documentElement.dir = el.dir; document.documentElement.lang = lang; el.lang = cfg.lang;
+  el.setAttribute('data-scale', cfg.scale);
+  el.setAttribute('style', '--ms-overlay:' + cfg.overlay + ';' + (cfg.background ? '--ms-bg:url(' + cfg.background + ');' : ''));
+  el.setAttribute('data-config', JSON.stringify(cfg));
+  el.innerHTML = '<div class="mihrab-screen__bg"></div><div class="mihrab-screen__shade"></div>' +
+    '<div class="mihrab-screen__main"><div class="mihrab-screen__top"><div class="mihrab-screen__mosque"' + (cfg.mosque.toLowerCase() === 'none' ? ' hidden' : '') + '>' + (cfg.mosque === '' ? T.title : cfg.mosque.toLowerCase() === 'none' ? '' : cfg.mosque) + '</div><div class="mihrab-screen__dates"><div class="mihrab-screen__date"></div><div class="mihrab-screen__hijri"></div></div></div>' +
+    '<div class="mihrab-screen__center"><div class="mihrab-screen__clock">--:--</div><div class="mihrab-screen__next"><span class="mihrab-screen__next-label"></span><span class="mihrab-screen__next-count"></span></div>' +
+    '<div class="mihrab-screen__iqama-view"><div class="mihrab-screen__big-name"></div><div class="mihrab-screen__big-label"></div><div class="mihrab-screen__big-count">--:--</div><div class="mihrab-screen__bar"><span></span></div></div></div>' +
+    '<div class="mihrab-screen__tiles">' + tiles + '</div><div class="mihrab-screen__credit"><a href="https://mihrabhub.com">Powered by Mihrab Prayer &#45; mihrabhub.com</a></div></div>' +
+    '<div class="mihrab-screen__news" aria-hidden="true"><div class="mihrab-screen__news-track"></div></div><div class="mihrab-screen__black"></div><div class="mihrab-screen__error"></div><button type="button" class="mihrab-screen__fs"></button>';
+  document.getElementById('host').replaceWith(el);
+})();
+</script>
+<script src="../assets/prayer-engine.js"></script>
+<script src="../assets/mihrab-screen.js"></script>
+</body>
+</html>

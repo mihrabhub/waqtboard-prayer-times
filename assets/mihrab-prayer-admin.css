@@ -1,0 +1,33 @@
+.mihrab-admin { --mpa-green: #0f6e56; --mpa-mint: #59e5b5; --mpa-line: #e6e1d6; --mpa-paper: #faf8f3; max-width: 1180px; }
+.mihrab-admin__top { display: flex; align-items: center; gap: 14px; margin: 18px 0 20px; padding: 18px 20px; border-radius: 14px; color: #fff; background: linear-gradient(160deg, #0f6e56, #0a4d3c); }
+.mihrab-admin__top h1 { color: #fff; margin: 0; padding: 0; font-size: 22px; line-height: 1.3; }
+.mihrab-admin__top p { margin: 4px 0 0; color: rgba(255,255,255,.82); }
+.mihrab-admin__logo { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.12); color: var(--mpa-mint); }
+.mihrab-admin__logo svg { width: 24px; height: 24px; }
+.mihrab-admin__ver { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: rgba(89,229,181,.18); color: var(--mpa-mint); vertical-align: middle; }
+.mihrab-admin__grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; }
+.mihrab-admin__card { background: #fff; border: 1px solid var(--mpa-line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+.mihrab-admin__card h2 { margin: 0 0 14px; font-size: 15px; color: var(--mpa-green); }
+.mihrab-admin__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.mihrab-admin__field { margin: 0; }
+.mihrab-admin__field--full { grid-column: 1 / -1; }
+.mihrab-admin__field label { display: block; font-weight: 600; margin-bottom: 5px; }
+.mihrab-admin__field input, .mihrab-admin__field select { width: 100%; max-width: none; min-height: 36px; border-radius: 8px; border-color: #cfc8b8; }
+.mihrab-admin__field input:focus, .mihrab-admin__field select:focus { border-color: var(--mpa-green); box-shadow: 0 0 0 1px var(--mpa-green); }
+.mihrab-admin__code { text-transform: uppercase; }
+.mihrab-admin .description { margin-top: 12px; }
+.mihrab-admin .button-primary { background: var(--mpa-green); border-color: var(--mpa-green); border-radius: 8px; min-height: 36px; padding: 0 18px; }
+.mihrab-admin .button-primary:hover, .mihrab-admin .button-primary:focus { background: #0a4d3c; border-color: #0a4d3c; }
+.mihrab-admin__side .mihrab-pt { margin: 0; max-width: none; }
+.mihrab-admin__code-row { display: flex; gap: 8px; align-items: flex-start; }
+.mihrab-admin__code-row code { flex: 1; display: block; direction: ltr; text-align: left; padding: 8px 10px; border-radius: 8px; background: var(--mpa-paper); border: 1px solid var(--mpa-line); word-break: break-all; font-size: 12px; }
+@media (max-width: 1100px) { .mihrab-admin__grid { grid-template-columns: 1fr; } .mihrab-admin__side { max-width: 480px; } }
+@media (max-width: 600px) { .mihrab-admin__fields { grid-template-columns: 1fr; } }
+.mihrab-admin__fields + .mihrab-admin__fields, .mihrab-admin__fields + .mihrab-admin__label { margin-top: 14px; }
+.mihrab-admin__fields--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mihrab-admin__label { font-weight: 600; margin: 16px 0 8px; }
+.mihrab-admin__field textarea { width: 100%; border-radius: 8px; border-color: #cfc8b8; }
+.mihrab-admin__field input[type="checkbox"] { width: auto; min-height: 0; }
+.mihrab-admin__field label:has(input[type="checkbox"]) { font-weight: 500; }
+.mihrab-admin__code-row input { flex: 1; }
+@media (max-width: 600px) { .mihrab-admin__fields--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

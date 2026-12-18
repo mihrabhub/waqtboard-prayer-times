@@ -1,0 +1,396 @@
+/*
+ * Mihrab Prayer Times — mosque screen.
+ * Sizes are relative to the screen (--u), so it scales from a small TV to 4K
+ * and to portrait screens. Text sits on a shaded layer so it stays readable
+ * over any background image the mosque chooses.
+ */
+.mihrab-screen {
+  --ms-green: #0f6e56;
+  --ms-deep: #072620;
+  --ms-mint: #59e5b5;
+  --ms-ink: #ffffff;
+  --ms-muted: rgba(255, 255, 255, 0.74);
+  --ms-glass: rgba(7, 38, 32, 0.55);
+  --ms-glass-line: rgba(255, 255, 255, 0.16);
+  --ms-overlay: 0.65;
+  --ms-bg: none;
+  --ms-scale: 1;
+
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  min-block-size: 60vh;
+  margin: 0;
+  color: var(--ms-ink);
+  background: var(--ms-deep);
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.25;
+  text-align: center;
+  --u: calc(min(1cqw, 1.9vh) * var(--ms-scale));
+  font-size: calc(var(--u) * 2);
+}
+.mihrab-screen[data-scale="large"] { --ms-scale: 1.15; }
+.mihrab-screen:fullscreen,
+.mihrab-screen.is-standalone {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  aspect-ratio: auto;
+  min-block-size: 0;
+  z-index: 99999;
+}
+.mihrab-screen *,
+.mihrab-screen *::before,
+.mihrab-screen *::after { box-sizing: border-box; }
+.mihrab-screen :where(div, span, p, strong, small, header, footer, section, button) {
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---- background ---- */
+.mihrab-screen__bg,
+.mihrab-screen__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.mihrab-screen__bg {
+  background:
+    var(--ms-bg) center / cover no-repeat,
+    radial-gradient(90% 70% at 85% 0%, rgba(89, 229, 181, 0.22), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(15, 110, 86, 0.55), transparent 70%),
+    linear-gradient(160deg, #0f5a47, #072620 70%);
+}
+.mihrab-screen:not(.has-image) .mihrab-screen__bg::after {
+  /* subtle geometric lattice (no stars) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image:
+    repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(-45deg, #fff 0 1px, transparent 1px 48px);
+}
+.mihrab-screen__shade {
+  background: linear-gradient(180deg, rgba(4, 20, 16, calc(var(--ms-overlay) * 0.8)), rgba(4, 20, 16, var(--ms-overlay)));
+}
+.mihrab-screen:not(.has-image) .mihrab-screen__shade { display: none; }
+.mihrab-screen.has-image { --ms-glass: rgba(4, 22, 18, 0.66); }
+
+/* ---- normal view ---- */
+.mihrab-screen__main {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: calc(var(--u) * 1.6);
+  padding: calc(var(--u) * 3) calc(var(--u) * 3.5) calc(var(--u) * 2);
+}
+.mihrab-screen.has-news .mihrab-screen__main { padding-block-end: calc(var(--u) * 6.5); }
+.mihrab-screen__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  text-align: start;
+}
+.mihrab-screen__mosque {
+  font-size: calc(var(--u) * 3.4);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.mihrab-screen__dates {
+  text-align: end;
+  font-size: calc(var(--u) * 1.9);
+  color: var(--ms-muted);
+  line-height: 1.4;
+}
+.mihrab-screen__hijri { color: var(--ms-mint); font-weight: 600; }
+
+.mihrab-screen__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.8);
+}
+.mihrab-screen__clock {
+  direction: ltr;
+  font-size: calc(var(--u) * 13);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0.06em 0.4em rgba(0, 0, 0, 0.35);
+}
+.mihrab-screen__clock small {
+  font-size: 0.38em;
+  font-weight: 600;
+  color: var(--ms-muted);
+  margin-inline-start: 0.15em;
+}
+.mihrab-screen__next {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 1.4);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 2.2);
+  border-radius: 999px;
+  background: var(--ms-glass);
+  border: 1px solid var(--ms-glass-line);
+  backdrop-filter: blur(8px);
+  font-size: calc(var(--u) * 2.3);
+}
+.mihrab-screen__next-count {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ms-mint);
+}
+
+.mihrab-screen__tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(var(--u) * 1.2);
+}
+.mihrab-screen__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 0.5);
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 0.6);
+  border-radius: calc(var(--u) * 1.6);
+  background: var(--ms-glass);
+  border: 1px solid var(--ms-glass-line);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.4s ease, transform 0.4s ease;
+}
+.mihrab-screen__tile-name {
+  font-size: calc(var(--u) * 2.4);
+  font-weight: 700;
+  max-inline-size: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mihrab-screen__adhan {
+  direction: ltr;
+  font-size: calc(var(--u) * 4.4);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.mihrab-screen__iq {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font-size: calc(var(--u) * 1.7);
+  color: var(--ms-muted);
+}
+.mihrab-screen__iq[hidden] { display: flex; visibility: hidden; }
+.mihrab-screen[data-mode="display"] .mihrab-screen__iq { display: none; }
+.mihrab-screen__iqama {
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ms-ink);
+}
+.mihrab-screen__tile.is-sunrise .mihrab-screen__tile-name,
+.mihrab-screen__tile.is-sunrise .mihrab-screen__adhan { color: var(--ms-muted); font-weight: 600; }
+.mihrab-screen__tile.is-past .mihrab-screen__tile-name,
+.mihrab-screen__tile.is-past .mihrab-screen__adhan { color: var(--ms-muted); }
+.mihrab-screen__tile.is-next {
+  background: linear-gradient(170deg, rgba(89, 229, 181, 0.32), rgba(15, 110, 86, 0.7));
+  border-color: rgba(89, 229, 181, 0.65);
+  transform: translateY(calc(var(--u) * -0.6));
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, 0.3);
+}
+.mihrab-screen__tile.is-next .mihrab-screen__iqama { color: var(--ms-mint); }
+
+.mihrab-screen__credit {
+  direction: ltr;
+  font-size: calc(var(--u) * 1.15);
+  color: rgba(255, 255, 255, 0.5);
+}
+.mihrab-screen__credit a,
+.mihrab-screen__credit a:visited {
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---- news ticker ---- */
+.mihrab-screen__news {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  overflow: hidden;
+  block-size: calc(var(--u) * 5);
+  display: flex;
+  align-items: center;
+  background: rgba(4, 20, 16, 0.78);
+  border-block-start: 2px solid var(--ms-mint);
+  font-size: calc(var(--u) * 2.2);
+  white-space: nowrap;
+}
+.mihrab-screen__news-track {
+  display: flex;
+  inline-size: max-content;
+  animation: mihrab-screen-ticker 40s linear infinite;
+}
+.mihrab-screen[dir="rtl"] .mihrab-screen__news-track { animation-name: mihrab-screen-ticker-rtl; }
+.mihrab-screen__news-track > div { display: flex; align-items: center; }
+.mihrab-screen__news-track span { padding-inline: calc(var(--u) * 1.5); }
+.mihrab-screen__news-track i {
+  inline-size: calc(var(--u) * 0.7);
+  block-size: calc(var(--u) * 0.7);
+  border-radius: 50%;
+  background: var(--ms-mint);
+  flex: none;
+}
+@keyframes mihrab-screen-ticker { to { transform: translateX(-50%); } }
+@keyframes mihrab-screen-ticker-rtl { to { transform: translateX(50%); } }
+
+/* ---- iqama countdown / after iqama (replaces the clock, the rest stays) ---- */
+.mihrab-screen__iqama-view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.6);
+}
+.mihrab-screen__big-name {
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mihrab-screen__big-label {
+  font-size: calc(var(--u) * 2.6);
+  color: var(--ms-muted);
+}
+.mihrab-screen__big-count {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: calc(var(--u) * 12);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ms-mint);
+  text-shadow: 0 0.05em 0.35em rgba(0, 0, 0, 0.35);
+  transition: color 0.4s ease;
+}
+.mihrab-screen__bar {
+  inline-size: min(60%, calc(var(--u) * 70));
+  block-size: calc(var(--u) * 0.8);
+  margin-block-start: calc(var(--u) * 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.mihrab-screen__bar > span {
+  display: block;
+  block-size: 100%;
+  background: var(--ms-mint);
+  transition: transform 1s linear, background-color 0.4s ease;
+}
+.mihrab-screen[dir="rtl"] .mihrab-screen__bar > span { transform-origin: right; }
+.mihrab-screen[dir="ltr"] .mihrab-screen__bar > span { transform-origin: left; }
+.mihrab-screen.is-final .mihrab-screen__big-count { color: #ffd27a; }
+.mihrab-screen.is-final .mihrab-screen__bar > span { background: #ffd27a; }
+
+/* after the iqama: blinking title, elapsed time shown with a minus sign, no bar */
+.mihrab-screen.is-now .mihrab-screen__bar { display: none; }
+.mihrab-screen.is-now .mihrab-screen__big-label {
+  font-size: calc(var(--u) * 5);
+  font-weight: 700;
+  color: var(--ms-mint);
+  animation: mihrab-screen-blink 2.4s ease-in-out infinite;
+}
+.mihrab-screen.is-now .mihrab-screen__big-count { color: var(--ms-ink); }
+@keyframes mihrab-screen-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+/* ---- blackout ---- */
+.mihrab-screen__black {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  background: #000;
+  cursor: none;
+}
+
+/* ---- error ---- */
+.mihrab-screen__error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--u) * 4);
+  font-size: calc(var(--u) * 3);
+  color: #ffb4a8;
+}
+
+/* ---- state switching ---- */
+.mihrab-screen[data-state="loading"] .mihrab-screen__tiles,
+.mihrab-screen[data-state="loading"] .mihrab-screen__next { opacity: 0.35; }
+.mihrab-screen[data-state="error"] .mihrab-screen__main { display: none; }
+.mihrab-screen[data-state="iqama"] .mihrab-screen__clock,
+.mihrab-screen[data-state="iqama"] .mihrab-screen__next,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__clock,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__next { display: none; }
+.mihrab-screen[data-state="iqama"] .mihrab-screen__iqama-view,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__iqama-view,
+.mihrab-screen[data-state="error"] .mihrab-screen__error { display: flex; }
+.mihrab-screen[data-state="blackout"] .mihrab-screen__black { display: block; }
+.mihrab-screen[data-state="blackout"] .mihrab-screen__news,
+.mihrab-screen[data-state="blackout"] .mihrab-screen__fs { display: none; }
+
+/* ---- full screen button (appears on mouse move) ---- */
+.mihrab-screen .mihrab-screen__fs {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 1);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  z-index: 6;
+  padding: 0.5em 1.2em;
+  border: 1px solid var(--ms-glass-line);
+  border-radius: 999px;
+  background: rgba(4, 20, 16, 0.8);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.mihrab-screen.show-ui .mihrab-screen__fs { opacity: 1; pointer-events: auto; }
+.mihrab-screen:not(.show-ui) { cursor: none; }
+
+/* ---- portrait screens ---- */
+@media (orientation: portrait) {
+  .mihrab-screen { aspect-ratio: 9 / 16; --u: calc(min(1.6cqw, 1.2vh) * var(--ms-scale)); }
+  .mihrab-screen.is-standalone, .mihrab-screen:fullscreen { aspect-ratio: auto; }
+  .mihrab-screen__tiles { grid-template-columns: repeat(2, 1fr); }
+  .mihrab-screen__top { flex-direction: column; text-align: center; }
+  .mihrab-screen__dates { text-align: center; }
+}
+
+.mihrab-screen__mosque[hidden] { display: block; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mihrab-screen.is-now .mihrab-screen__big-label { animation: none; }
+  .mihrab-screen__news-track { animation: none !important; }
+}

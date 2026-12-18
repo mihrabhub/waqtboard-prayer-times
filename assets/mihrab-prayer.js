@@ -1,0 +1,211 @@
+(function () {
+  'use strict';
+
+  var ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  var TEXT = {
+    ar: {
+      fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
+      next: 'الصلاة القادمة', nextSunrise: 'الشروق القادم', at: 'عند', tomorrow: 'غدًا',
+      error: 'تعذّر حساب مواقيت الصلاة. تحقّق من الإحداثيات والمنطقة الزمنية في إعدادات الإضافة.',
+      locale: 'ar-u-nu-latn', hijri: 'ar-u-ca-islamic-umalqura-nu-latn'
+    },
+    en: {
+      fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
+      next: 'Next prayer', nextSunrise: 'Next: sunrise', at: 'at', tomorrow: 'tomorrow',
+      error: 'Prayer times could not be calculated. Check the coordinates and time zone in the plugin settings.',
+      locale: 'en-GB', hijri: 'en-u-ca-islamic-umalqura'
+    }
+  };
+
+  function isDate(d) {
+    return d instanceof Date && !isNaN(d.getTime());
+  }
+
+  function pad(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function isoDay(date, tz) {
+    return new Intl.DateTimeFormat('en-CA', {
+      year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz
+    }).format(date);
+  }
+
+  function makeFmt(tz) {
+    var f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+    return function (d) { return isDate(d) ? f.format(d) : '--:--'; };
+  }
+
+  function setError(el, T) {
+    el.setAttribute('data-state', 'error');
+    el.setAttribute('aria-busy', 'false');
+    var err = el.querySelector('.mihrab-pt__error');
+    if (err) err.textContent = T.error;
+  }
+
+  function init(el) {
+    var lang = el.getAttribute('data-lang') || 'ar';
+    var T = TEXT[lang] || TEXT.en;
+    try {
+      var extra = JSON.parse(el.getAttribute('data-i18n') || 'null');
+      if (extra) T = Object.assign({}, TEXT.en, extra);
+    } catch (e) { /* keep built-in strings */ }
+
+    if (!window.MihrabPrayer || typeof window.MihrabPrayer.appPrayerTimes !== 'function') {
+      setError(el, T);
+      return;
+    }
+
+    var tz = el.getAttribute('data-tz') || (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
+    var lat = parseFloat(el.getAttribute('data-lat'));
+    var lng = parseFloat(el.getAttribute('data-lng'));
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      setError(el, T);
+      return;
+    }
+    var city = el.getAttribute('data-city') || '';
+    var loc = {
+      lat: lat,
+      lng: lng,
+      countryCode: (el.getAttribute('data-country') || '').toUpperCase(),
+      city: city,
+      asciiName: city,
+      elevationM: parseFloat(el.getAttribute('data-elev')) || 0,
+      tz: tz
+    };
+
+    // Hijri correction in days (-2 … 2) for countries whose sighting differs from Umm al-Qura.
+    var hijriShift = Math.max(-2, Math.min(2, parseInt(el.getAttribute('data-hijri-offset'), 10) || 0)) * 86400000;
+    var fmt, dateFmt, hijriFmt;
+    try {
+      fmt = makeFmt(tz);
+      dateFmt = new Intl.DateTimeFormat(T.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz });
+      try {
+        hijriFmt = new Intl.DateTimeFormat(T.hijri, { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz });
+      } catch (e) {
+        hijriFmt = null;
+      }
+    } catch (e) {
+      setError(el, T);
+      return;
+    }
+
+    var cache = {};
+    function timesFor(day) {
+      if (!cache[day]) cache[day] = window.MihrabPrayer.appPrayerTimes(loc, {}, day, tz);
+      return cache[day];
+    }
+
+    var els = {
+      date: el.querySelector('.mihrab-pt__date'),
+      nextLabel: el.querySelector('.mihrab-pt__next-label'),
+      nextName: el.querySelector('.mihrab-pt__next-name'),
+      nextAt: el.querySelector('.mihrab-pt__next-at'),
+      countdown: el.querySelector('.mihrab-pt__countdown'),
+      rows: {}
+    };
+    ORDER.forEach(function (k) {
+      els.rows[k] = el.querySelector('[data-key="' + k + '"]');
+    });
+
+    var renderedDay = null;
+    var target = null;
+
+    function render() {
+      var now = new Date();
+      var today = isoDay(now, tz);
+      var times = timesFor(today);
+      if (!times || !ORDER.some(function (k) { return isDate(times[k]); })) {
+        throw new Error('no times');
+      }
+
+      var nextKey = null;
+      for (var i = 0; i < ORDER.length; i++) {
+        if (isDate(times[ORDER[i]]) && times[ORDER[i]].getTime() > now.getTime()) {
+          nextKey = ORDER[i];
+          break;
+        }
+      }
+
+      var tomorrow = false;
+      var nextTime;
+      if (nextKey) {
+        nextTime = times[nextKey];
+      } else {
+        // After Isha: tomorrow's Fajr.
+        var tDay = isoDay(new Date(now.getTime() + 20 * 3600 * 1000), tz);
+        if (tDay === today) tDay = isoDay(new Date(now.getTime() + 28 * 3600 * 1000), tz);
+        nextKey = 'fajr';
+        nextTime = timesFor(tDay).fajr;
+        tomorrow = true;
+      }
+      target = isDate(nextTime) ? nextTime : null;
+
+      ORDER.forEach(function (k) {
+        var row = els.rows[k];
+        if (!row) return;
+        var isNext = k === nextKey;
+        var past = (tomorrow && k !== 'fajr') || (isDate(times[k]) && times[k].getTime() <= now.getTime());
+        row.classList.toggle('is-next', isNext);
+        row.classList.toggle('is-past', past && !isNext);
+        if (isNext) row.setAttribute('aria-current', 'time');
+        else row.removeAttribute('aria-current');
+        var t = row.querySelector('.mihrab-pt__time');
+        if (t && renderedDay !== today) t.textContent = fmt(times[k]);
+      });
+
+      if (renderedDay !== today && els.date) {
+        var g = dateFmt.format(now);
+        var h = hijriFmt ? hijriFmt.format(new Date(now.getTime() + hijriShift)) : '';
+        els.date.textContent = h ? g + ' · ' + h : g;
+      }
+      renderedDay = today;
+
+      if (els.nextLabel) els.nextLabel.textContent = nextKey === 'sunrise' ? T.nextSunrise : T.next;
+      if (els.nextName) els.nextName.textContent = T[nextKey];
+      if (els.nextAt) {
+        els.nextAt.textContent = T.at + ' ' + fmt(nextTime) + (tomorrow ? ' · ' + T.tomorrow : '');
+      }
+      tick();
+      el.setAttribute('data-state', 'ready');
+      el.setAttribute('aria-busy', 'false');
+    }
+
+    function tick() {
+      if (!els.countdown) return;
+      if (!target) {
+        els.countdown.textContent = '--:--:--';
+        return;
+      }
+      var s = Math.max(0, Math.floor((target.getTime() - Date.now()) / 1000));
+      els.countdown.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60);
+      if (s === 0) setTimeout(safeRender, 1000);
+    }
+
+    function safeRender() {
+      try {
+        render();
+      } catch (e) {
+        setError(el, T);
+        if (timer) clearInterval(timer);
+      }
+    }
+
+    var timer = null;
+    safeRender();
+    if (el.getAttribute('data-state') === 'ready') {
+      timer = setInterval(function () {
+        if (isoDay(new Date(), tz) !== renderedDay) safeRender();
+        else tick();
+      }, 1000);
+    }
+  }
+
+  function boot() {
+    var cards = document.querySelectorAll('.mihrab-pt[data-state="loading"]');
+    for (var i = 0; i < cards.length; i++) init(cards[i]);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Sample custom background for the promo: dusk sky over a mosque silhouette (no stars). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/>
+      <stop offset="0.55" stop-color="#7a4a5e"/>
+      <stop offset="0.85" stop-color="#e09a5a"/>
+      <stop offset="1" stop-color="#f3c37a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1220" cy="250" r="46" fill="#fbe7c0" opacity="0.9"/>
+  <circle cx="1240" cy="236" r="44" fill="#2a3556" opacity="0.95"/>
+  <g fill="#14141f">
+    <rect x="0" y="760" width="1600" height="140"/>
+    <path d="M560 760 V600 a240 240 0 0 1 480 0 V760 Z"/>
+    <path d="M760 470 a40 40 0 0 1 80 0 Z"/>
+    <rect x="796" y="440" width="8" height="34"/>
+    <rect x="430" y="420" width="44" height="340"/><path d="M430 420 l22 -60 l22 60 Z"/>
+    <rect x="1126" y="420" width="44" height="340"/><path d="M1126 420 l22 -60 l22 60 Z"/>
+    <path d="M240 760 V680 a90 90 0 0 1 180 0 V760 Z"/>
+    <path d="M1180 760 V680 a90 90 0 0 1 180 0 V760 Z"/>
+  </g>
+</svg>

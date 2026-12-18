@@ -1,0 +1,430 @@
+/*
+ * Mihrab Prayer Times — front-end card.
+ * Every rule is scoped under .mihrab-pt and resets the properties that
+ * WordPress themes commonly set on ul/li/a/strong/headings, so the card
+ * looks the same in any theme. Logical properties keep RTL and LTR in sync.
+ */
+.mihrab-pt {
+  --mp-paper: #faf8f3;
+  --mp-card: #ffffff;
+  --mp-ink: #14231e;
+  --mp-muted: #5a6a64;
+  --mp-line: #e6e1d6;
+  --mp-accent: #0f6e56;
+  --mp-accent-ink: #ffffff;
+  --mp-accent-soft: #e3f1eb;
+  --mp-hero-from: #0f6e56;
+  --mp-hero-to: #0a4d3c;
+  --mp-hero-ink: #ffffff;
+  --mp-hero-muted: rgba(255, 255, 255, 0.78);
+  --mp-mint: #59e5b5;
+  --mp-danger: #a3261b;
+  --mp-danger-soft: #fbedea;
+  --mp-skel: #eeeae1;
+  --mp-radius: 16px;
+
+  container-type: inline-size;
+  container-name: mihrab-pt;
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  margin-block: 16px;
+  margin-inline: auto;
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--mp-ink);
+  text-align: start;
+}
+.mihrab-pt[data-width="auto"],
+.mihrab-pt[data-width="wide"] {
+  max-inline-size: 760px;
+}
+.mihrab-pt[data-theme="dark"] {
+  --mp-paper: #072620;
+  --mp-card: #0b3329;
+  --mp-ink: #eef5f2;
+  --mp-muted: #a3bcb3;
+  --mp-line: #1d4a3e;
+  --mp-accent: #59e5b5;
+  --mp-accent-ink: #072620;
+  --mp-accent-soft: rgba(89, 229, 181, 0.13);
+  --mp-hero-from: #0f5a47;
+  --mp-hero-to: #093a2f;
+  --mp-danger: #ffb4a8;
+  --mp-danger-soft: #3b1f1b;
+  --mp-skel: #14463a;
+}
+@media (prefers-color-scheme: dark) {
+  .mihrab-pt[data-theme="auto"] {
+    --mp-paper: #072620;
+    --mp-card: #0b3329;
+    --mp-ink: #eef5f2;
+    --mp-muted: #a3bcb3;
+    --mp-line: #1d4a3e;
+    --mp-accent: #59e5b5;
+    --mp-accent-ink: #072620;
+    --mp-accent-soft: rgba(89, 229, 181, 0.13);
+    --mp-hero-from: #0f5a47;
+    --mp-hero-to: #093a2f;
+    --mp-danger: #ffb4a8;
+    --mp-danger-soft: #3b1f1b;
+    --mp-skel: #14463a;
+  }
+}
+
+/* ---- theme-leak resets ---- */
+.mihrab-pt *,
+.mihrab-pt *::before,
+.mihrab-pt *::after {
+  box-sizing: border-box;
+}
+.mihrab-pt :where(div, span, ul, li, p, a, strong, svg, time, footer, header, section) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  background: none;
+  box-shadow: none;
+}
+.mihrab-pt .mihrab-pt__list,
+.mihrab-pt .mihrab-pt__list > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mihrab-pt .mihrab-pt__list > li::before,
+.mihrab-pt .mihrab-pt__list > li::marker {
+  content: none;
+  display: none;
+}
+
+/* ---- card ---- */
+.mihrab-pt .mihrab-pt__card {
+  position: relative;
+  overflow: hidden;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-radius);
+  box-shadow: 0 1px 2px rgba(10, 40, 32, 0.05), 0 12px 32px -18px rgba(15, 110, 86, 0.35);
+}
+
+/* ---- header + hero ---- */
+.mihrab-pt .mihrab-pt__hero {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px 20px;
+  color: var(--mp-hero-ink);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(89, 229, 181, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--mp-hero-from), var(--mp-hero-to));
+}
+.mihrab-pt .mihrab-pt__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+.mihrab-pt .mihrab-pt__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--mp-mint);
+}
+.mihrab-pt .mihrab-pt__mark img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  max-width: none;
+}
+.mihrab-pt .mihrab-pt__mark:has(img) {
+  inline-size: 40px;
+  block-size: 40px;
+  background: none;
+  overflow: hidden;
+}
+.mihrab-pt .mihrab-pt__mark svg {
+  inline-size: 20px;
+  block-size: 20px;
+  display: block;
+}
+.mihrab-pt .mihrab-pt__place {
+  min-inline-size: 0;
+  flex: 1;
+}
+.mihrab-pt .mihrab-pt__city {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.mihrab-pt .mihrab-pt__date {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 12.5px;
+  color: var(--mp-hero-muted);
+}
+.mihrab-pt .mihrab-pt__date:empty::before {
+  content: "\00a0";
+}
+
+.mihrab-pt .mihrab-pt__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.mihrab-pt .mihrab-pt__next-label {
+  display: block;
+  font-size: 12px;
+  color: var(--mp-hero-muted);
+}
+.mihrab-pt .mihrab-pt__next-name {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mp-hero-ink);
+}
+.mihrab-pt .mihrab-pt__next-at {
+  font-size: 13px;
+  color: var(--mp-hero-muted);
+}
+.mihrab-pt .mihrab-pt__countdown {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--mp-mint);
+}
+.mihrab-pt .mihrab-pt__count-wrap {
+  text-align: end;
+}
+
+/* ---- list ---- */
+.mihrab-pt .mihrab-pt__list {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+}
+.mihrab-pt .mihrab-pt__list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--mp-ink);
+  transition: background-color 0.2s ease;
+}
+.mihrab-pt .mihrab-pt__list > li + li {
+  background-image: linear-gradient(var(--mp-line), var(--mp-line));
+  background-size: calc(100% - 24px) 1px;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+.mihrab-pt .mihrab-pt__list > li.is-next + li {
+  background-image: none;
+}
+.mihrab-pt .mihrab-pt__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.mihrab-pt .mihrab-pt__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--mp-muted);
+  opacity: 0.55;
+  flex: none;
+}
+.mihrab-pt .mihrab-pt__time {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.mihrab-pt .mihrab-pt__list > li.is-past {
+  color: var(--mp-muted);
+}
+.mihrab-pt .mihrab-pt__list > li.is-past .mihrab-pt__name {
+  font-weight: 500;
+}
+.mihrab-pt .mihrab-pt__list > li.is-sunrise .mihrab-pt__name {
+  font-weight: 500;
+  color: var(--mp-muted);
+}
+.mihrab-pt .mihrab-pt__list > li.is-next {
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+}
+.mihrab-pt .mihrab-pt__list > li.is-next .mihrab-pt__name,
+.mihrab-pt .mihrab-pt__list > li.is-next .mihrab-pt__time {
+  font-weight: 700;
+}
+.mihrab-pt .mihrab-pt__list > li.is-next .mihrab-pt__dot {
+  background: var(--mp-accent);
+  opacity: 1;
+  box-shadow: 0 0 0 4px var(--mp-accent-soft);
+}
+
+/* ---- loading skeleton ---- */
+.mihrab-pt .mihrab-pt__skel {
+  display: inline-block;
+  inline-size: 46px;
+  block-size: 12px;
+  border-radius: 6px;
+  background: var(--mp-skel);
+  animation: mihrab-pt-pulse 1.2s ease-in-out infinite;
+}
+.mihrab-pt .mihrab-pt__hero .mihrab-pt__skel {
+  background: rgba(255, 255, 255, 0.18);
+}
+.mihrab-pt .mihrab-pt__skel--wide {
+  inline-size: 110px;
+  block-size: 20px;
+}
+@keyframes mihrab-pt-pulse {
+  50% { opacity: 0.45; }
+}
+
+/* ---- error ---- */
+.mihrab-pt .mihrab-pt__error {
+  display: none;
+  margin: 0 10px 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--mp-danger-soft);
+  color: var(--mp-danger);
+  font-size: 13.5px;
+}
+.mihrab-pt[data-state="error"] .mihrab-pt__error {
+  display: block;
+}
+.mihrab-pt[data-state="error"] .mihrab-pt__list,
+.mihrab-pt[data-state="error"] .mihrab-pt__next {
+  display: none;
+}
+
+/* ---- footer (required attribution) ---- */
+.mihrab-pt .mihrab-pt__foot {
+  display: block;
+  padding: 10px 16px 12px;
+  border-block-start: 1px solid var(--mp-line);
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--mp-muted);
+  direction: ltr;
+}
+.mihrab-pt .mihrab-pt__foot a,
+.mihrab-pt .mihrab-pt__foot a:visited {
+  color: var(--mp-muted);
+  text-decoration: none;
+  border: 0;
+  box-shadow: none;
+}
+.mihrab-pt .mihrab-pt__foot a:hover,
+.mihrab-pt .mihrab-pt__foot a:focus-visible {
+  color: var(--mp-accent);
+  text-decoration: underline;
+}
+.mihrab-pt a:focus-visible {
+  outline: 2px solid var(--mp-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- wide containers: six tiles in a row ---- */
+@container mihrab-pt (min-width: 540px) {
+  .mihrab-pt .mihrab-pt__hero {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 20px 24px;
+  }
+  .mihrab-pt .mihrab-pt__next {
+    min-inline-size: 300px;
+  }
+  .mihrab-pt .mihrab-pt__list {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    padding: 14px;
+  }
+  .mihrab-pt .mihrab-pt__list > li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 6px;
+    text-align: center;
+    border: 1px solid var(--mp-line);
+  }
+  .mihrab-pt .mihrab-pt__list > li + li {
+    background-image: none;
+  }
+  .mihrab-pt .mihrab-pt__list > li.is-next {
+    border-color: transparent;
+  }
+  .mihrab-pt .mihrab-pt__dot {
+    display: none;
+  }
+  .mihrab-pt .mihrab-pt__time {
+    font-size: 18px;
+  }
+}
+
+/* ---- layout="wide" on narrow screens: 3×2 tiles ---- */
+@container mihrab-pt (max-width: 539.98px) {
+  .mihrab-pt[data-width="wide"] .mihrab-pt__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .mihrab-pt[data-width="wide"] .mihrab-pt__list > li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 4px;
+    text-align: center;
+    border: 1px solid var(--mp-line);
+    background-image: none;
+  }
+  .mihrab-pt[data-width="wide"] .mihrab-pt__list > li.is-next { border-color: transparent; }
+  .mihrab-pt[data-width="wide"] .mihrab-pt__dot { display: none; }
+}
+
+/* ---- narrow phones ---- */
+@container mihrab-pt (max-width: 300px) {
+  .mihrab-pt .mihrab-pt__hero { padding: 14px; }
+  .mihrab-pt .mihrab-pt__next { padding: 12px; }
+  .mihrab-pt .mihrab-pt__next-name { font-size: 19px; }
+  .mihrab-pt .mihrab-pt__countdown { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mihrab-pt .mihrab-pt__skel { animation: none; }
+  .mihrab-pt .mihrab-pt__list > li { transition: none; }
+}

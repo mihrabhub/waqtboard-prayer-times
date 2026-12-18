@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mihrab Prayer Times — promo</title>
+<!-- Source of docs/promo.png. Render at 1600x900 (scale 2) from a static server at the plugin root. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1600px;height:900px;overflow:hidden}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#14231e;
+ background:radial-gradient(60% 70% at 100% 0%,rgba(89,229,181,.28),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(15,110,86,.12),transparent 70%),#f4f1e9;position:relative}
+body::before{content:"";position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(45deg,#0f6e56 0 1px,transparent 1px 56px),repeating-linear-gradient(-45deg,#0f6e56 0 1px,transparent 1px 56px)}
+.head{position:absolute;left:80px;top:60px;right:80px;display:flex;justify-content:space-between;align-items:flex-start}
+.brand{display:flex;gap:18px;align-items:center}
+.logo{width:72px;height:72px;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -8px rgba(7,38,32,.45)}.logo img{width:100%;height:100%;display:block}
+.logo svg{width:34px;height:34px}
+h1{margin:0;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.sub{margin-top:8px;font-size:20px;color:#4d5f58}
+.feat{display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-size:17px;color:#24352f}
+.feat span{padding:7px 16px;border-radius:99px;background:#fff;border:1px solid #e1dbcd}
+.feat b{color:#0f6e56;font-weight:700}
+/* devices */
+.dev{position:absolute}
+.frame iframe{border:0;display:block;transform-origin:0 0;pointer-events:none}
+.tv{left:560px;top:236px}
+.tv .frame{width:760px;height:428px;padding:14px;border-radius:14px;background:#0b0f0e;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 2px #1d2523}
+.tv .screen{width:732px;height:400px;overflow:hidden;border-radius:4px}
+.tv .stand{width:200px;height:40px;margin:0 auto;background:linear-gradient(#1a1f1e,#0b0f0e);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.laptop{left:56px;top:372px}
+.laptop .frame{width:480px;height:308px;padding:12px 12px 14px;border-radius:16px 16px 4px 4px;background:#111614;box-shadow:0 40px 70px -30px rgba(0,0,0,.75),0 0 0 2px #253230}
+.laptop .screen{width:456px;height:282px;overflow:hidden;border-radius:3px;background:#fff}
+.laptop .base{width:540px;height:16px;margin-left:-30px;border-radius:0 0 18px 18px;background:linear-gradient(#cfd6d3,#8e9895)}
+.phone{left:1352px;top:300px}
+.phone .frame{width:190px;height:400px;padding:9px;border-radius:32px;background:#0b0f0e;box-shadow:0 40px 70px -25px rgba(0,0,0,.75),0 0 0 2px #2a3532}
+.phone .screen{width:172px;height:382px;overflow:hidden;border-radius:24px;background:#faf8f3}
+.langs{position:absolute;left:80px;right:80px;bottom:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.langs .lbl{font-size:16px;color:#0f6e56;font-weight:700;margin-right:6px}
+.langs span.l{font-size:16px;padding:6px 14px;border-radius:99px;background:#fff;border:1px solid #e1dbcd;color:#14231e}
+.cap{margin-top:14px;font-size:15px;color:#4d5f58;text-align:center}.cap b{color:#0f6e56}
+</style></head><body>
+<div class="head">
+ <div class="brand"><div class="logo"><img src="../assets/logo.svg" alt=""></div>
+ <div><h1>Mihrab Prayer Times</h1><div class="sub">WordPress plugin · shortcode, widget &amp; full-screen mosque display</div></div></div>
+ <div class="feat"><span><b>100% offline</b> · no API keys, no tracking</span><span>Calibrated to official calendars in <b>23 countries</b></span><span>Iqama countdown · Friday &amp; prayer blackout</span></div>
+</div>
+<div class="dev laptop"><div class="frame"><div class="screen"><iframe src="promo-site.html" width="1220" height="754" style="transform:scale(.3738)"></iframe></div></div><div class="base"></div><div class="cap"><b>Website</b> · shortcode &amp; widget</div></div>
+<div class="dev tv"><div class="frame"><div class="screen"><iframe src="../preview/screen.html?demo=normal&amp;lang=en&amp;bg=../docs/bg-sample.svg&amp;overlay=0.3&amp;mosque=Green%20Valley%20Mosque&amp;news=Tafsir%20circle%20after%20Maghrib%20every%20Tuesday%7CQuran%20classes%20for%20children%20after%20Asr" width="1600" height="874" style="transform:scale(.4575)"></iframe></div></div><div class="stand"></div><div class="cap"><b>Mosque TV</b> · your own background image, iqama countdown</div></div>
+<div class="dev phone"><div class="frame"><div class="screen"><iframe src="promo-phone.html" width="390" height="866" style="transform:scale(.441)"></iframe></div></div><div class="cap"><b>Phone</b> · responsive card</div></div>
+<div class="langs"><span class="lbl">12 languages</span>
+ <span class="l">English</span><span class="l">العربية</span><span class="l">Türkçe</span><span class="l">Français</span><span class="l">اردو</span><span class="l">Bahasa Indonesia</span><span class="l">Bahasa Melayu</span><span class="l">دری / فارسی</span><span class="l">বাংলা</span><span class="l">Русский</span><span class="l">Deutsch</span><span class="l">Español</span>
+</div>
+</body></html>
