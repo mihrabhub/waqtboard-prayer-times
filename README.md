@@ -39,9 +39,21 @@ Every attribute is optional and overrides the saved settings for that one card.
 | `tz` | IANA time zone | `tz="Europe/Istanbul"` |
 | `lang` | `ar` (default), `en`, `tr`, `fr`, `ur`, `id`, `ms`, `fa`, `bn`, `ru`, `de`, `es` | `lang="tr"` |
 | `theme` | `auto` (default), `light`, `dark` | `theme="dark"` |
-| `hijri_offset` | `0` | Days added to the Umm al-Qura Hijri date, from `-2` to `2`, to follow the local moon sighting | `hijri_offset="-1"` |
-| `logo` | Mihrab logo | Logo in the card header: empty = Mihrab logo, `none` = hidden, or any image URL | `logo="none"` |
+| `hijri_offset` | `0` (default) … `-2` to `2`: days added to the Umm al-Qura Hijri date, to follow the local moon sighting | `hijri_offset="-1"` |
+| `logo` | Logo in the card header: empty (default) = Mihrab logo, `none` = no logo, or the URL of your own image | `logo="none"` · `logo="https://example.org/logo.png"` |
 | `layout` | `auto` (default: list when narrow, six tiles when there is room), `card` (always the compact list), `wide` (always tiles: 6 in a row, 3×2 on phones) | `layout="card"` |
+
+### Hiding or replacing the logo
+
+The card shows the Mihrab logo by default. To hide it, use `logo="none"`; to show your mosque's or site's logo
+instead, give the URL of an image (square images look best). The same choice is in **Settings → Mihrab Prayer
+Times → Card logo**, which applies to every card and widget. The line “Powered by Mihrab Prayer - mihrabhub.com”
+is separate and stays.
+
+```
+[mihrab_prayer_times logo="none"]
+[mihrab_prayer_times logo="https://example.org/wp-content/uploads/mosque-logo.png"]
+```
 
 ```text
 [mihrab_prayer_times city="Istanbul" country="TR" lat="41.0082" lng="28.9784" tz="Europe/Istanbul" layout="wide"]
