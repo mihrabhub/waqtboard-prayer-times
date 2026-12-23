@@ -10,7 +10,7 @@
 const defs = {}, cache = {};
 const require = (n) => { n = n.replace('./', ''); if (!(n in cache)) { const m = { exports: {} }; cache[n] = m.exports; defs[n](m, m.exports); cache[n] = m.exports; } return cache[n]; };
 defs['calibrated-rules.json'] = (m) => { m.exports = {
-  "generatedAt": "2026-11-21T22:51:30.193Z",
+  "generatedAt": "2026-12-21T20:52:52.000Z",
   "source": "Mihrab 23-Country Sunni Calibration Study (Pure Physical USNO Equations — Zero Full-Year Tables)",
   "countries": {
     "MA": {
@@ -20,395 +20,55 @@ defs['calibrated-rules.json'] = (m) => { m.exports = {
       "group": "priority",
       "authority": "وزارة الأوقاف والشؤون الإسلامية (habous.gov.ma)",
       "seasonalBadge": "خريف وبداية شتاء (أكتوبر–ديسمبر 2026)",
-      "dateRange": "2026-10-01 .. 2026-12-09",
-      "uniqueDatesCount": 70,
+      "dateRange": "2026-10-01 .. 2026-12-31",
+      "uniqueDatesCount": 92,
       "tzNote": "التوقيت القانوني GMT+0 (مرسوم 2.26.530 منذ 2026-09-20)",
       "fixedTimeZone": "Etc/UTC",
       "rule": {
-        "fajrAngle": 19.5,
+        "fajrAngle": 19.05,
         "ishaSpec": {
           "angle": 17
         },
         "ishaLabel": "17°",
         "madhab": "shafi",
-        "elevMode": "ma_horizon_asymmetric",
-        "elevLabelAr": "انحدار الأفق المغربي المتدرج (شروق 1.66′–1.78′ · مغرب 1.48′–1.45′√h)",
-        "rounding": "ma_safe_horizon",
-        "roundingLabelAr": "أقرب دقيقة + احتياط الأفق المغربي (شروق 0.80 · مغرب 0.20)",
+        "elevMode": "ma_habous",
+        "elevLabelAr": "انخفاض الأفق حسب ارتفاع المدينة في جدول الوزارة (شروق 0.0321°·√h هندسي · مغرب 0.049°·h^0.43)",
+        "rounding": "nearest",
+        "roundingLabelAr": "أقرب دقيقة، مع إزاحة ثابتة لكل صلاة",
         "offsets": {
-          "fajr": 2,
-          "sunrise": -2,
+          "fajr": -0.25,
+          "sunrise": -1.23,
           "dhuhr": 5,
-          "asr": 0,
-          "maghrib": 3,
+          "asr": 0.25,
+          "maghrib": 2.01,
           "isha": 0
+        },
+        "elevationGrid": {
+          "file": "ma-srtm-elevation.bin",
+          "lat0": 21.0,
+          "lng0": -18.0,
+          "step": 0.025,
+          "rows": 600,
+          "cols": 680,
+          "unitM": 50,
+          "radiusKm": 2
         }
       },
       "studyMetrics": {
-        "studyCitiesCount": 102,
-        "geoCitiesCount": 338,
-        "totalCityDays": 5942,
-        "holdoutWithin1Pct": 96.82,
-        "afterExceptionsWithin1Pct": 100,
-        "mae": 0.16,
-        "maxAbs": 1,
-        "strictCitiesPass": 102,
-        "totalStudyCities": 102,
-        "exceptionCount": 13
+        "studyCitiesCount": 124,
+        "referencePoints": "villes.json (fm6oa.org/prieres): الإحداثيات والارتفاعات التي تعتمدها الوزارة",
+        "totalCityDays": 11408,
+        "holdoutWithin1Pct": 98.78,
+        "afterExceptionsWithin1Pct": 98.82,
+        "exactPct": 82.7,
+        "maxAbs": 3,
+        "strictCitiesPass": 113,
+        "totalStudyCities": 124,
+        "exceptionCount": 0,
+        "allSixWithin1DaysPct": 95.0,
+        "elevationSource": "SRTM grid: highest terrain within 2 km, rounded up to 50 m (SRTM data courtesy of NASA/USGS)"
       },
-      "exceptions": [
-        {
-          "cityId": "MA_11",
-          "officialName": "سوق أربعاء الغرب",
-          "geoCity": "Souk El Arbaa",
-          "lat": 34.68473,
-          "lng": -6.00344,
-          "elevationM": 32,
-          "localDeltaOffsets": {
-            "fajr": 1,
-            "sunrise": 1,
-            "dhuhr": 1,
-            "asr": 2,
-            "maghrib": 2,
-            "isha": 1
-          },
-          "mergedOffsets": {
-            "fajr": 3,
-            "sunrise": -1,
-            "dhuhr": 6,
-            "asr": 2,
-            "maghrib": 5,
-            "isha": 1
-          },
-          "beforeWithin1Pct": 3.28,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_15",
-          "officialName": "تطوان",
-          "geoCity": "Tetouan",
-          "lat": 35.5785,
-          "lng": -5.3684,
-          "elevationM": 111,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 70.5,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_8",
-          "officialName": "سيدي قاسم",
-          "geoCity": "Sidi Kacem",
-          "lat": 34.22149,
-          "lng": -5.70775,
-          "elevationM": 77,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 83.6,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_34",
-          "officialName": "بوعرفة",
-          "geoCity": "Bouarfa",
-          "lat": 32.53379,
-          "lng": -1.96209,
-          "elevationM": 1169,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": 1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": -1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -1,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 2,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 95.1,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_38",
-          "officialName": "تاوريرت",
-          "geoCity": "Taourirt",
-          "lat": 34.40731,
-          "lng": -2.89732,
-          "elevationM": 396,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 41.4,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_73",
-          "officialName": "بني ملال",
-          "geoCity": "Beni Mellal",
-          "lat": 32.3373,
-          "lng": -6.3498,
-          "elevationM": 533,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 83.6,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_54",
-          "officialName": "زايو",
-          "geoCity": "Zaio",
-          "lat": 34.94282,
-          "lng": -2.7329,
-          "elevationM": 204,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 89.7,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_76",
-          "officialName": "دمنات",
-          "geoCity": "Demnate",
-          "lat": 31.73443,
-          "lng": -7.00505,
-          "elevationM": 920,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 65.5,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_18",
-          "officialName": "شفشاون",
-          "geoCity": "Chefchaouen",
-          "lat": 35.1688,
-          "lng": -5.2636,
-          "elevationM": 607,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 86.2,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_94",
-          "officialName": "تاهلة",
-          "geoCity": "Tahla",
-          "lat": 34.04965,
-          "lng": -4.42162,
-          "elevationM": 603,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": 1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": -1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -1,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 2,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 85.2,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "MA_150",
-          "officialName": "أسا",
-          "geoCity": "Assa",
-          "lat": 28.60986,
-          "lng": -9.42986,
-          "elevationM": 321,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": 1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 0,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -1,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 3,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 96.7,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "geo_2558667",
-          "officialName": "أقا",
-          "geoCity": "Akka",
-          "lat": 29.3891,
-          "lng": -8.2549,
-          "elevationM": 522,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -2,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 2,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -4,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 5,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 0,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        },
-        {
-          "cityId": "geo_2550079",
-          "officialName": "لجبهة",
-          "geoCity": "Jebha",
-          "lat": 35.2055,
-          "lng": -4.6652,
-          "elevationM": 14,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": -1,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 1,
-            "isha": 0
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": -3,
-            "dhuhr": 5,
-            "asr": 0,
-            "maghrib": 4,
-            "isha": 0
-          },
-          "beforeWithin1Pct": 79.3,
-          "afterWithin1Pct": 100,
-          "fixedTo1Min": true
-        }
-      ]
+      "exceptions": []
     },
     "AE": {
       "code": "AE",
@@ -1409,99 +1069,387 @@ defs['calibrated-rules.json'] = (m) => { m.exports = {
           "asr": 1,
           "maghrib": 1,
           "isha": 1
-        }
+        },
+        "jakimZones": {
+          "lat0": 0.8,
+          "lng0": 99.5,
+          "step": 0.01,
+          "rows": 670,
+          "cols": 1990,
+          "file": "my-jakim-zones.bin",
+          "zones": [
+            {
+              "code": "JHR01",
+              "prayerLng": 104.61,
+              "sunriseLng": 104.538,
+              "fitted": false
+            },
+            {
+              "code": "JHR02",
+              "prayerLng": 103.781,
+              "sunriseLng": 103.537,
+              "fitted": true,
+              "lat": 1.723
+            },
+            {
+              "code": "JHR03",
+              "prayerLng": 103.405,
+              "sunriseLng": 103.333,
+              "fitted": false
+            },
+            {
+              "code": "JHR04",
+              "prayerLng": 102.782,
+              "sunriseLng": 102.534,
+              "fitted": true,
+              "lat": 2.273
+            },
+            {
+              "code": "KDH01",
+              "prayerLng": 100.433,
+              "sunriseLng": 100.673,
+              "fitted": true,
+              "lat": 6.283
+            },
+            {
+              "code": "KDH02",
+              "prayerLng": 100.572,
+              "sunriseLng": 100.5,
+              "fitted": false
+            },
+            {
+              "code": "KDH03",
+              "prayerLng": 100.8,
+              "sunriseLng": 100.728,
+              "fitted": false
+            },
+            {
+              "code": "KDH04",
+              "prayerLng": 100.903,
+              "sunriseLng": 100.831,
+              "fitted": false
+            },
+            {
+              "code": "KDH05",
+              "prayerLng": 100.795,
+              "sunriseLng": 100.723,
+              "fitted": false
+            },
+            {
+              "code": "KDH06",
+              "prayerLng": 99.87,
+              "sunriseLng": 99.921,
+              "fitted": true,
+              "lat": 6.473
+            },
+            {
+              "code": "KTN01",
+              "prayerLng": 102.229,
+              "sunriseLng": 101.983,
+              "fitted": true,
+              "lat": 6.016,
+              "ishaAngle": 17.0
+            },
+            {
+              "code": "KTN02",
+              "prayerLng": 101.635,
+              "sunriseLng": 101.563,
+              "fitted": false,
+              "ishaAngle": 17.0
+            },
+            {
+              "code": "MLK01",
+              "prayerLng": 102.22,
+              "sunriseLng": 101.968,
+              "fitted": true,
+              "lat": 2.377
+            },
+            {
+              "code": "NGS01",
+              "prayerLng": 102.496,
+              "sunriseLng": 102.423,
+              "fitted": false
+            },
+            {
+              "code": "NGS02",
+              "prayerLng": 102.218,
+              "sunriseLng": 102.145,
+              "fitted": false
+            },
+            {
+              "code": "NGS03",
+              "prayerLng": 101.939,
+              "sunriseLng": 102.108,
+              "fitted": true,
+              "lat": 2.683
+            },
+            {
+              "code": "PHG01",
+              "prayerLng": 104.418,
+              "sunriseLng": 104.346,
+              "fitted": false
+            },
+            {
+              "code": "PHG02",
+              "prayerLng": 103.031,
+              "sunriseLng": 102.787,
+              "fitted": true,
+              "lat": 3.072
+            },
+            {
+              "code": "PHG03",
+              "prayerLng": 102.313,
+              "sunriseLng": 102.241,
+              "fitted": false
+            },
+            {
+              "code": "PHG04",
+              "prayerLng": 101.743,
+              "sunriseLng": 101.671,
+              "fitted": false
+            },
+            {
+              "code": "PHG06",
+              "prayerLng": 101.617,
+              "sunriseLng": 101.571,
+              "fitted": true,
+              "lat": 4.514
+            },
+            {
+              "code": "PLS01",
+              "prayerLng": 100.39,
+              "sunriseLng": 100.115,
+              "fitted": true,
+              "lat": 6.503
+            },
+            {
+              "code": "PNG01",
+              "prayerLng": 100.409,
+              "sunriseLng": 100.595,
+              "fitted": true,
+              "lat": 5.358
+            },
+            {
+              "code": "PRK01",
+              "prayerLng": 101.368,
+              "sunriseLng": 101.296,
+              "fitted": false
+            },
+            {
+              "code": "PRK02",
+              "prayerLng": 100.952,
+              "sunriseLng": 101.47,
+              "fitted": true,
+              "lat": 4.605
+            },
+            {
+              "code": "PRK03",
+              "prayerLng": 101.166,
+              "sunriseLng": 101.094,
+              "fitted": false
+            },
+            {
+              "code": "PRK04",
+              "prayerLng": 101.502,
+              "sunriseLng": 101.43,
+              "fitted": false
+            },
+            {
+              "code": "PRK05",
+              "prayerLng": 100.84,
+              "sunriseLng": 100.768,
+              "fitted": false
+            },
+            {
+              "code": "PRK06",
+              "prayerLng": 100.616,
+              "sunriseLng": 100.957,
+              "fitted": true,
+              "lat": 5.103
+            },
+            {
+              "code": "SBH01",
+              "prayerLng": 118.051,
+              "sunriseLng": 117.793,
+              "fitted": true,
+              "lat": 5.537
+            },
+            {
+              "code": "SBH02",
+              "prayerLng": 116.738,
+              "sunriseLng": 116.666,
+              "fitted": false
+            },
+            {
+              "code": "SBH03",
+              "prayerLng": 117.764,
+              "sunriseLng": 117.692,
+              "fitted": false
+            },
+            {
+              "code": "SBH04",
+              "prayerLng": 117.751,
+              "sunriseLng": 117.499,
+              "fitted": true,
+              "lat": 4.44
+            },
+            {
+              "code": "SBH05",
+              "prayerLng": 116.881,
+              "sunriseLng": 116.808,
+              "fitted": false
+            },
+            {
+              "code": "SBH07",
+              "prayerLng": 116.171,
+              "sunriseLng": 115.931,
+              "fitted": true,
+              "lat": 5.739
+            },
+            {
+              "code": "SBH08",
+              "prayerLng": 116.188,
+              "sunriseLng": 116.115,
+              "fitted": false
+            },
+            {
+              "code": "SBH09",
+              "prayerLng": 115.633,
+              "sunriseLng": 115.561,
+              "fitted": false
+            },
+            {
+              "code": "SGR01",
+              "prayerLng": 101.595,
+              "sunriseLng": 101.895,
+              "fitted": true,
+              "lat": 3.382
+            },
+            {
+              "code": "SGR02",
+              "prayerLng": 101.11,
+              "sunriseLng": 101.038,
+              "fitted": false
+            },
+            {
+              "code": "SGR03",
+              "prayerLng": 101.467,
+              "sunriseLng": 101.649,
+              "fitted": true,
+              "lat": 3.12
+            },
+            {
+              "code": "SWK01",
+              "prayerLng": 115.077,
+              "sunriseLng": 115.005,
+              "fitted": false
+            },
+            {
+              "code": "SWK02",
+              "prayerLng": 113.963,
+              "sunriseLng": 113.71,
+              "fitted": true,
+              "lat": 3.894
+            },
+            {
+              "code": "SWK03",
+              "prayerLng": 113.118,
+              "sunriseLng": 112.858,
+              "fitted": true,
+              "lat": 2.895
+            },
+            {
+              "code": "SWK04",
+              "prayerLng": 111.945,
+              "sunriseLng": 111.707,
+              "fitted": true,
+              "lat": 2.829
+            },
+            {
+              "code": "SWK05",
+              "prayerLng": 111.449,
+              "sunriseLng": 111.377,
+              "fitted": false
+            },
+            {
+              "code": "SWK06",
+              "prayerLng": 111.238,
+              "sunriseLng": 111.166,
+              "fitted": false
+            },
+            {
+              "code": "SWK07",
+              "prayerLng": 110.572,
+              "sunriseLng": 110.5,
+              "fitted": false
+            },
+            {
+              "code": "SWK08",
+              "prayerLng": 110.011,
+              "sunriseLng": 109.76,
+              "fitted": true,
+              "lat": 1.823
+            },
+            {
+              "code": "TRG01",
+              "prayerLng": 103.214,
+              "sunriseLng": 102.96,
+              "fitted": true,
+              "lat": 5.253
+            },
+            {
+              "code": "TRG02",
+              "prayerLng": 102.682,
+              "sunriseLng": 102.609,
+              "fitted": false
+            },
+            {
+              "code": "TRG03",
+              "prayerLng": 102.714,
+              "sunriseLng": 102.642,
+              "fitted": false
+            },
+            {
+              "code": "TRG04",
+              "prayerLng": 103.118,
+              "sunriseLng": 102.861,
+              "fitted": true,
+              "lat": 4.515
+            },
+            {
+              "code": "WLY01",
+              "prayerLng": 101.595,
+              "sunriseLng": 101.765,
+              "fitted": true,
+              "lat": 3.453
+            },
+            {
+              "code": "WLY02",
+              "prayerLng": 115.386,
+              "sunriseLng": 115.341,
+              "fitted": true,
+              "lat": 5.263
+            }
+          ]
+        },
+        "zoneLabelAr": "نقطة مرجعية لكل منطقة JAKIM (مبدأ النقطة الأقصى غرباً، مُعايرة على الجداول الرسمية) · عشاء 17° في كلنتن"
       },
       "studyMetrics": {
         "studyCitiesCount": 26,
         "geoCitiesCount": 355,
         "totalCityDays": 5460,
-        "holdoutWithin1Pct": 94.78,
-        "afterExceptionsWithin1Pct": 94.78,
-        "fivePrayerWithin1Pct": 97.52,
-        "exact0Pct": 50.84,
-        "mae": 0.5459,
-        "maxAbs": 3,
-        "strictCitiesPass": 21,
+        "holdoutWithin1Pct": 100.0,
+        "afterExceptionsWithin1Pct": 100.0,
+        "fivePrayerWithin1Pct": 100.0,
+        "exact0Pct": 89.85,
+        "mae": 0.1015,
+        "maxAbs": 1,
+        "strictCitiesPass": 26,
         "totalStudyCities": 26,
-        "exceptionCount": 3
+        "exceptionCount": 0,
+        "referencePoints": "JAKIM zones: one reference point per zone (lat, lng; sunrise lng), fitted on even days, holdout = odd days"
       },
-      "exceptions": [
-        {
-          "cityId": "MY_KTN01",
-          "officialName": "Kota Bharu (Kelantan — 17° Isha Policy)",
-          "geoCity": "Kota Bharu",
-          "lat": 6.12361,
-          "lng": 102.24333,
-          "elevationM": 6,
-          "maxRadiusDeg": 0.75,
-          "localDeltaOffsets": {
-            "fajr": 0,
-            "sunrise": 0,
-            "dhuhr": 0,
-            "asr": 0,
-            "maghrib": 0,
-            "isha": -4
-          },
-          "mergedOffsets": {
-            "fajr": 1,
-            "sunrise": 0,
-            "dhuhr": 2,
-            "asr": 1,
-            "maghrib": 1,
-            "isha": -3
-          }
-        },
-        {
-          "cityId": "MY_PHG02",
-          "officialName": "Kuantan (Wide JAKIM Zone — West Border Ref)",
-          "geoCity": "Kuantan",
-          "lat": 3.8077,
-          "lng": 103.326,
-          "elevationM": 8,
-          "maxRadiusDeg": 0.25,
-          "localDeltaOffsets": {
-            "fajr": 1,
-            "sunrise": 2,
-            "dhuhr": 1,
-            "asr": 1,
-            "maghrib": 1,
-            "isha": 1
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": 2,
-            "dhuhr": 3,
-            "asr": 2,
-            "maghrib": 2,
-            "isha": 2
-          }
-        },
-        {
-          "cityId": "MY_SWK08",
-          "officialName": "Kuching (Wide JAKIM Zone — Sematan Border Ref)",
-          "geoCity": "Kuching",
-          "lat": 1.55,
-          "lng": 110.33333,
-          "elevationM": 5,
-          "maxRadiusDeg": 0.35,
-          "localDeltaOffsets": {
-            "fajr": 1,
-            "sunrise": 2,
-            "dhuhr": 1,
-            "asr": 1,
-            "maghrib": 1,
-            "isha": 1
-          },
-          "mergedOffsets": {
-            "fajr": 2,
-            "sunrise": 2,
-            "dhuhr": 3,
-            "asr": 2,
-            "maghrib": 2,
-            "isha": 2
-          }
-        }
-      ]
+      "exceptions": []
     },
     "ID": {
       "code": "ID",
@@ -2414,7 +2362,6 @@ function solarPosition(instant, observer) {
 }
 
 module.exports = { DAY_MS, MINUTE_MS, RAD, solarCoordinates, solarPosition, horizontalCoordinates, validateObserver };
-
 };
 defs['regional-profiles.cjs'] = (module, exports) => {
 'use strict';
@@ -2518,7 +2465,6 @@ function resolveProfile({ profileId, countryCode, cityKey } = {}) {
 }
 
 module.exports = { profiles, resolveProfile };
-
 };
 defs['jordan-horizon.cjs'] = (module, exports) => {
 'use strict';
@@ -2540,7 +2486,6 @@ function jordanHorizonElevation(location) {
 }
 
 module.exports = { jordanHorizonElevation };
-
 };
 defs['calibrated-engine.cjs'] = (module, exports) => {
 'use strict';
@@ -2638,6 +2583,76 @@ function isRamadanDate(dateStr, tz) {
   }
 }
 
+// Region data (assets/region-ma.js, assets/region-my.js) is loaded only for places in Morocco and Malaysia. The files
+// are the library's own data/ma-srtm-elevation.bin and data/my-jakim-zones.bin, as base64 text.
+const regionCache = {};
+function regionBytes(cc) {
+  if (regionCache[cc]) return regionCache[cc];
+  const text = typeof window !== 'undefined' && window.MihrabPrayerRegions?.[cc];
+  if (!text) return null;
+  const raw = (typeof window.atob === 'function' ? window.atob : atob)(text);
+  return (regionCache[cc] = Uint8Array.from(raw, (c) => c.charCodeAt(0)));
+}
+
+// Morocco: the highest terrain within 2 km in 50 m steps (SRTM, courtesy of NASA/USGS), as the Ministry's published
+// altitudes behave. Each row is a stream of bytes: below 128, repeat the last value (n + 1) times; otherwise add
+// (byte & 127) - 64 to it and emit it once. Null outside the grid or without the data file.
+let moroccoGrid = null;
+function moroccoElevation(lat, lng) {
+  const spec = rulesData.countries.MA.rule.elevationGrid;
+  const row = Math.floor((lat - spec.lat0) / spec.step);
+  const col = Math.floor((lng - spec.lng0) / spec.step);
+  if (!(row >= 0 && row < spec.rows && col >= 0 && col < spec.cols)) return null;
+  if (!moroccoGrid) {
+    const bytes = regionBytes('MA');
+    if (!bytes) return null;
+    moroccoGrid = new Uint8Array(spec.rows * spec.cols);
+    let i = 0;
+    for (let y = 0; y < spec.rows; y++) {
+      let value = 0;
+      for (let x = 0; x < spec.cols; ) {
+        const t = bytes[i++];
+        if (t < 128) {
+          moroccoGrid.fill(value, y * spec.cols + x, y * spec.cols + x + t + 1);
+          x += t + 1;
+        } else {
+          value += (t & 127) - 64;
+          moroccoGrid[y * spec.cols + x++] = value;
+        }
+      }
+    }
+  }
+  return moroccoGrid[row * spec.cols + col] * spec.unitM;
+}
+
+// Malaysia: the JAKIM zone of a point. JAKIM computes each zone from one reference point; the grid gives one zone per
+// 0.01 degree cell, run-length coded per row (zone index + 1, then a 16-bit length). Null outside the zones or
+// without the data file.
+let malaysiaRows = null;
+function malaysiaZone(lat, lng) {
+  const spec = rulesData.countries.MY.rule.jakimZones;
+  const bytes = regionBytes('MY');
+  if (!bytes) return null;
+  if (!malaysiaRows) {
+    malaysiaRows = [];
+    for (let y = 0, o = 0; y < spec.rows; y++) {
+      malaysiaRows.push(o);
+      o += 2 + 3 * (bytes[o] | (bytes[o + 1] << 8));
+    }
+  }
+  const row = Math.floor((lat - spec.lat0) / spec.step);
+  const col = Math.floor((lng - spec.lng0) / spec.step);
+  if (!(row >= 0 && row < spec.rows && col >= 0)) return null;
+  let o = malaysiaRows[row];
+  const runs = bytes[o] | (bytes[o + 1] << 8);
+  o += 2;
+  for (let n = 0, end = 0; n < runs; n++, o += 3) {
+    end += bytes[o + 1] | (bytes[o + 2] << 8);
+    if (col < end) return spec.zones[bytes[o] - 1] || null;
+  }
+  return null;
+}
+
 function dipDegrees(elevM, elevMode, prayer = null) {
   const h = Number(elevM) || 0;
   if (elevMode === 'eg_esa_horizon') {
@@ -2683,22 +2698,12 @@ function dipDegrees(elevM, elevMode, prayer = null) {
     else if (h > 450) k = 0.88 + ((h - 450) / 300) * 0.88;
     return (k / 60) * Math.sqrt(h);
   }
-  if (elevMode === 'ma_horizon_asymmetric') {
-    // Moroccan Habous empirical horizon dip: below 1500m Sunrise follows 1.66'√h and Maghrib 1.48'√h;
-    // above 1500m (high peaks >1600m: Ifrane, Boulemane, Imilchil), Sunrise steepens to 1.78'√h
-    // while Maghrib attenuates smoothly to 1.45'√h in 1500m..1700m.
-    let kS = 1.66;
-    let kM = 1.48;
-    if (h >= 1700) {
-      kS = 1.78;
-      kM = 1.45;
-    } else if (h > 1500) {
-      const t = (h - 1500) / 200;
-      kS = 1.66 + t * (1.78 - 1.66);
-      kM = 1.48 + t * (1.45 - 1.48);
-    }
-    const k = prayer === 'sunrise' ? kS : prayer === 'maghrib' ? kM : 1.57;
-    return (k / 60) * Math.sqrt(h);
+  if (elevMode === 'ma_habous') {
+    // Morocco (Habous), fitted on the Ministry's own city altitudes: geometric dip at sunrise; at maghrib a dip
+    // that grows more slowly with height.
+    if (prayer === 'sunrise') return 0.0321 * Math.sqrt(h);
+    if (prayer === 'maghrib') return 0.049 * h ** 0.43;
+    return 0;
   }
   return 0;
 }
@@ -2758,11 +2763,6 @@ function roundToMinute(continuousMin, rounding, prayer) {
   if (rounding === 'ceil') return Math.ceil(continuousMin);
   if (rounding === 'assabile_safe') {
     return prayer === 'sunrise' ? Math.floor(continuousMin) : Math.ceil(continuousMin);
-  }
-  if (rounding === 'ma_safe_horizon') {
-    if (prayer === 'sunrise') return Math.floor(continuousMin + 0.20);
-    if (prayer === 'maghrib') return Math.floor(continuousMin + 0.80);
-    return Math.round(continuousMin);
   }
   if (rounding === 'bh_zubarah_floor') {
     // Bahrain Supreme Council for Islamic Affairs (Zubarah & Bahrain Calendar):
@@ -2888,28 +2888,26 @@ function calculateCalibratedDay({
   // Fajr & Sunrise from Eastmost Dilmunia/Muharraq (26.27°N, 50.68°E);
   // Dhuhr, Asr, Maghrib, Isha from Westmost Salman City (26.22°N, 50.44°E).
   const isBhTwoPoint = rule.elevMode === 'bh_zubarah_twopoint';
+  const zone = cc === 'MY' ? malaysiaZone(Number(lat), Number(lng)) : null;
   const obs = isBhTwoPoint
     ? { lat: 26.22, lng: 50.44 }
     : exc?.localAnchorCoords
       ? { lat: Number(exc.localAnchorCoords.lat), lng: Number(exc.localAnchorCoords.lng) }
-      : { lat: Number(lat), lng: Number(lng) };
+      : zone
+        ? { lat: zone.lat ?? Number(lat), lng: zone.prayerLng }
+        : { lat: Number(lat), lng: Number(lng) };
   const obsEast = isBhTwoPoint ? { lat: 26.27, lng: 50.68 } : obs;
-  let noon = midMs + 12 * 3600000;
-  for (let i = 0; i < 5; i++) {
-    const h = horizontalCoordinates(noon, obs);
-    noon -= h.hourAngleDeg * 4 * MINUTE_MS;
-  }
-  let noonEast = noon;
-  if (isBhTwoPoint) {
-    noonEast = midMs + 12 * 3600000;
-    for (let i = 0; i < 5; i++) {
-      const h = horizontalCoordinates(noonEast, obsEast);
-      noonEast -= h.hourAngleDeg * 4 * MINUTE_MS;
-    }
-  }
+  const noonAt = (observer) => {
+    let t = midMs + 12 * 3600000;
+    for (let i = 0; i < 5; i++) t -= horizontalCoordinates(t, observer).hourAngleDeg * 4 * MINUTE_MS;
+    return t;
+  };
+  const noon = noonAt(obs);
+  const noonEast = isBhTwoPoint ? noonAt(obsEast) : noon;
   const mb = noonEast - DAY_MS / 2;
   const ma = noon + DAY_MS / 2;
-  const elev = exc?.localElevationM != null ? Math.max(0, Number(exc.localElevationM)) : Math.max(0, Number(elevationM) || 0);
+  const inputElev = (cc === 'MA' ? moroccoElevation(Number(lat), Number(lng)) : null) ?? (Number(elevationM) || 0);
+  const elev = Math.max(0, exc?.localElevationM != null ? Number(exc.localElevationM) : inputElev);
   const dipDegSunrise = dipDegrees(elev, rule.elevMode, 'sunrise');
   const dipDegMaghrib = dipDegrees(elev, rule.elevMode, 'maghrib');
   const dipDeg = dipDegSunrise;
@@ -2917,7 +2915,7 @@ function calculateCalibratedDay({
   const sunriseAlt = -0.833 - dipDegSunrise;
   const maghribAlt = -0.833 - dipDegMaghrib;
   const activeFajrAngle = exc?.localFajrAngle != null ? Number(exc.localFajrAngle) : rule.fajrAngle;
-  const activeIshaAngle = exc?.localIshaAngle != null ? Number(exc.localIshaAngle) : rule.ishaSpec?.angle;
+  const activeIshaAngle = exc?.localIshaAngle != null ? Number(exc.localIshaAngle) : (zone?.ishaAngle ?? rule.ishaSpec?.angle);
   const fajrAlt = -activeFajrAngle - (applyDipTwilight ? dipDeg : 0);
 
   const activeMadhab = madhab || rule.madhab || 'shafi';
@@ -3028,7 +3026,10 @@ function calculateCalibratedDay({
     };
   } else {
     const fajrMs = findCrossing(mb, noonEast, obsEast, fajrAlt);
-    const sunriseMs = findCrossing(mb, noonEast, obsEast, sunriseAlt);
+    // A JAKIM zone has its own longitude for sunrise.
+    const obsSunrise = zone ? { lat: obs.lat, lng: zone.sunriseLng } : obsEast;
+    const noonSunrise = zone ? noonAt(obsSunrise) : noonEast;
+    const sunriseMs = findCrossing(noonSunrise - DAY_MS / 2, noonSunrise, obsSunrise, sunriseAlt);
     const asrMs = solveAsr(
       noon,
       ma,
@@ -3154,7 +3155,6 @@ module.exports = {
   calculateCalibratedDay,
   calculateCalibratedMonth,
 };
-
 };
 defs['method-catalog.cjs'] = (module, exports) => {
 'use strict';
@@ -3332,7 +3332,6 @@ function methodLabel(location, config) {
 }
 
 module.exports = { MANUAL_METHODS, isManual, methodCatalog, methodLabel };
-
 };
 defs['prayer-times.cjs'] = (module, exports) => {
 'use strict';
@@ -3486,7 +3485,6 @@ function calculatePrayerTimes(options) {
 }
 
 module.exports = { calculatePrayerTimes };
-
 };
 defs['usno-app.cjs'] = (module, exports) => {
 'use strict';
@@ -3588,7 +3586,6 @@ function appPrayerTimes(location, config, date, timeZone, adjustments = {}) {
 }
 
 module.exports = { prayerOptions, appPrayerTimes };
-
 };
 window.MihrabPrayer = Object.assign({}, require('./usno-app.cjs'), require('./method-catalog.cjs'));
 })();

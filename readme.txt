@@ -4,7 +4,7 @@ Tags: prayer times, islam, salah, adhan, mosque
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,11 @@ Learn more at [mihrabhub.com](https://mihrabhub.com/prayer/library).
 4. Add `[mihrab_prayer_times]` to any page, post, or widget.
 
 == Changelog ==
+
+= 1.2.0 =
+* Morocco: new rule following the Ministry's tables for every city, by the terrain height of the place.
+* Malaysia: times follow the JAKIM zone of the place.
+* The two countries' data is a separate file, loaded only for places there.
 
 = 1.1.0 =
 * Redesigned card in MihrabHub colours: next-prayer hero with live countdown, Hijri date, past/next states.

@@ -11,7 +11,9 @@ const goldenPath = process.argv[2] ||
 if (!goldenPath) { console.error('golden.json not found'); process.exit(2); }
 const ctx = { window: {}, console, Intl, Date, Math, JSON };
 ctx.self = ctx.window; ctx.globalThis = ctx.window;
+ctx.atob = ctx.window.atob = atob;
 vm.createContext(ctx);
+for (const region of ['ma', 'my']) vm.runInContext(fs.readFileSync(path.join(root, 'assets', `region-${region}.js`), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'assets', 'prayer-engine.js'), 'utf8'), ctx);
 const MP = ctx.window.MihrabPrayer;
 if (!MP || typeof MP.appPrayerTimes !== 'function') { console.error('engine did not load'); process.exit(2); }

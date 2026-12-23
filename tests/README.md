@@ -10,4 +10,4 @@ node tests/engine-parity.cjs path/to/golden.json
 
 The GitHub workflow `.github/workflows/engine-parity.yml` runs it on every push, on pull requests and
 weekly against the library's latest `golden.json`. When the library changes its results, update
-`assets/prayer-engine.js` and `tests/golden.json` together.
+`assets/prayer-engine.js`, `assets/region-*.js` and `tests/golden.json` together.

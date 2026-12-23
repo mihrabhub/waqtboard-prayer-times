@@ -194,10 +194,11 @@ add_action( 'wp_enqueue_scripts', 'mihrab_screen_register_assets', 11 );
  *   friday_minutes="45" news="first line|second line" background="https://..." overlay="0.55" scale="normal|large"]
  */
 function mihrab_screen_shortcode( $atts ) {
+	$cfg = mihrab_screen_config( (array) $atts );
 	wp_enqueue_style( 'mihrab-screen' );
-	wp_enqueue_script( 'mihrab-prayer-engine' );
+	mihrab_prayer_enqueue_engine( $cfg['country'] );
 	wp_enqueue_script( 'mihrab-screen' );
-	return mihrab_screen_markup( mihrab_screen_config( (array) $atts ) );
+	return mihrab_screen_markup( $cfg );
 }
 add_shortcode( 'mihrab_mosque_screen', 'mihrab_screen_shortcode' );
 
@@ -220,6 +221,7 @@ function mihrab_screen_standalone() {
 	}
 	$cfg = mihrab_screen_config( $atts );
 	$v   = rawurlencode( MIHRAB_PRAYER_WP_VERSION );
+	$region = mihrab_prayer_region_file( $cfg['country'] );
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=utf-8' );
 	?>
@@ -235,6 +237,8 @@ function mihrab_screen_standalone() {
 </head>
 <body>
 	<?php echo mihrab_screen_markup( $cfg, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+<?php if ( '' !== $region ) : ?><script src="<?php echo esc_url( MIHRAB_PRAYER_WP_URL . $region . '?ver=' . $v ); ?>"></script>
+<?php endif; ?>
 <script src="<?php echo esc_url( MIHRAB_PRAYER_WP_URL . 'assets/prayer-engine.js?ver=' . $v ); ?>"></script>
 <script src="<?php echo esc_url( MIHRAB_PRAYER_WP_URL . 'assets/mihrab-screen.js?ver=' . $v ); ?>"></script>
 </body>

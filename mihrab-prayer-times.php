@@ -3,7 +3,7 @@
  * Plugin Name: Mihrab Prayer Times
  * Plugin URI:  https://mihrabhub.com/prayer/library
  * Description: Fast, 100% offline Islamic prayer times widget and shortcode calibrated against official national calendars in 23 countries, with a full global astronomical solver.
- * Version:     1.1.0
+ * Version:     1.2.0
  * Author:      MihrabHub
  * Author URI:  https://mihrabhub.com
  * Text Domain: mihrab-prayer-times
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MIHRAB_PRAYER_WP_VERSION', '1.1.0' );
+define( 'MIHRAB_PRAYER_WP_VERSION', '1.2.0' );
 define( 'MIHRAB_PRAYER_WP_URL', plugin_dir_url( __FILE__ ) );
 
 require_once __DIR__ . '/includes/mosque-screen.php';
@@ -72,6 +72,32 @@ function mihrab_prayer_register_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'mihrab_prayer_register_assets' );
+
+/**
+ * Data file the engine needs for a country, or '' (almost all of them need none): Morocco's terrain grid and
+ * Malaysia's zones. Only cards and screens for those two countries load it.
+ */
+function mihrab_prayer_region_file( $country ) {
+	$cc = strtolower( trim( (string) $country ) );
+	return in_array( $cc, array( 'ma', 'my' ), true ) ? 'assets/region-' . $cc . '.js' : '';
+}
+
+/**
+ * Enqueue the engine, and before it the data file of the country when it has one.
+ */
+function mihrab_prayer_enqueue_engine( $country ) {
+	$file   = mihrab_prayer_region_file( $country );
+	$engine = wp_scripts()->query( 'mihrab-prayer-engine', 'registered' );
+	if ( '' !== $file && $engine ) {
+		$handle = 'mihrab-prayer-' . basename( $file, '.js' );
+		wp_register_script( $handle, MIHRAB_PRAYER_WP_URL . $file, array(), MIHRAB_PRAYER_WP_VERSION, true );
+		if ( ! in_array( $handle, $engine->deps, true ) ) {
+			$engine->deps[] = $handle; // printed before the engine, whatever the order of the cards
+		}
+		wp_enqueue_script( $handle );
+	}
+	wp_enqueue_script( 'mihrab-prayer-engine' );
+}
 
 /**
  * Display languages. Each one is a small JSON file in languages/ (under 1 KB);
@@ -133,7 +159,7 @@ function mihrab_prayer_shortcode( $atts ) {
 	$a                  = shortcode_atts( $defaults, $atts, 'mihrab_prayer_times' );
 
 	wp_enqueue_style( 'mihrab-prayer-times' );
-	wp_enqueue_script( 'mihrab-prayer-engine' );
+	mihrab_prayer_enqueue_engine( $a['country'] );
 	wp_enqueue_script( 'mihrab-prayer-widget' );
 
 	$lang   = mihrab_prayer_lang( $a['lang'] );
