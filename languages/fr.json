@@ -17,8 +17,8 @@
  "adhanOf": "Adhan de {p} dans",
  "sunriseIn": "Lever du soleil dans",
  "iqama": "Iqama",
- "iqamaIn": "Iqama dans",
- "iqamaNow": "C'est l'heure de l'iqama",
+ "iqamaIn": "Iqama de {p} dans",
+ "iqamaNow": "Heure de l'iqama de {p}",
  "fullscreen": "Plein écran",
  "nojs": "Activez JavaScript pour afficher les horaires de prière.",
  "error": "Impossible de calculer les horaires de prière. Vérifiez les coordonnées et le fuseau horaire dans les réglages de l'extension."

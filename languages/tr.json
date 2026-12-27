@@ -17,8 +17,8 @@
  "adhanOf": "{p} ezanına kalan",
  "sunriseIn": "Güneşe kalan",
  "iqama": "Kamet",
- "iqamaIn": "Kamete kalan",
- "iqamaNow": "Kamet vakti",
+ "iqamaIn": "{p} kametine kalan",
+ "iqamaNow": "{p} kameti vakti geldi",
  "fullscreen": "Tam ekran",
  "nojs": "Namaz vakitlerini görmek için JavaScript'i etkinleştirin.",
  "error": "Namaz vakitleri hesaplanamadı. Eklenti ayarlarındaki koordinatları ve saat dilimini kontrol edin."

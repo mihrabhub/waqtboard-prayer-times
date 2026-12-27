@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcement Slides — Local Preview</title>
+<link rel="stylesheet" href="../assets/mihrab-screen.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #041410; overflow: hidden; font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif; }
+  .pv-bar {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    z-index: 100001;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(8, 22, 18, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 13px;
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    direction: ltr;
+  }
+  .pv-bar select, .pv-bar button {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .pv-bar select option { background: #0c2620; color: #fff; }
+  .pv-bar button:hover, .pv-bar select:hover { background: rgba(89, 229, 181, 0.22); border-color: #59e5b5; }
+  .pv-slide { color: #59e5b5; font-weight: 700; min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+  body .mihrab-screen__slides { padding-bottom: 72px; }
+</style>
+</head>
+<body>
+<div id="mount"></div>
+
+<div class="pv-bar" role="toolbar" aria-label="Slides preview controls">
+  <select id="pv-lang" aria-label="Language">
+    <option value="ar">العربية (ar)</option>
+    <option value="en">English (en)</option>
+  </select>
+  <select id="pv-theme" aria-label="Color preset">
+    <option value="emerald">Emerald</option>
+    <option value="navy">Royal Navy</option>
+    <option value="gold">Warm Gold</option>
+    <option value="obsidian">Obsidian</option>
+  </select>
+  <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer"><input type="checkbox" id="pv-cnt" style="margin:0;accent-color:#59e5b5"> Counter</label>
+  <button type="button" id="pv-prev">&larr; Prev</button>
+  <span class="pv-slide" id="pv-pos">1 / 3</span>
+  <button type="button" id="pv-next">Next &rarr;</button>
+</div>
+
+<script src="../assets/prayer-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var qs = new URLSearchParams(location.search);
+  var lang = qs.get('lang') === 'en' ? 'en' : 'ar';
+  var theme = qs.get('theme') || 'emerald';
+  var cntOn = qs.get('cnt') === '1';
+  var slideIdx = Math.max(0, Math.min(2, parseInt(qs.get('slide') || '0', 10) || 0));
+
+  var THEMES = {
+    emerald: {},
+    navy: { '--ms-c-bg': '#0c1b2e', '--ms-c-acc': '#60a5fa', '--ms-c-ink': '#f8fafc' },
+    gold: { '--ms-c-bg': '#261c0f', '--ms-c-acc': '#e2c478', '--ms-c-ink': '#fdf8ee' },
+    obsidian: { '--ms-c-bg': '#141417', '--ms-c-acc': '#d4d4d8', '--ms-c-ink': '#ffffff' }
+  };
+
+  var imgUrl = location.origin + '/assets/logo.svg';
+  var samples = lang === 'en'
+    ? [
+        { image: '', title: 'Maghrib Lesson Today', text: 'Tafsir of Surah Al-Kahf right after Maghrib prayer.\nEveryone is welcome.' },
+        { image: imgUrl, title: 'Weekly Community Gathering', text: 'Join us every Friday after Asr prayer in the main hall for a short reminder and refreshments.' },
+        { image: imgUrl, title: '', text: '' }
+      ]
+    : [
+        { image: '', title: 'درس المغرب اليوم', text: 'تفسير سورة الكهف بعد صلاة المغرب مباشرة في المصلى الرئيسي.\nالدعوة عامة للجميع.' },
+        { image: imgUrl, title: 'حلقة تحفيظ القرآن الكريم', text: 'يوميا بعد صلاة العصر بإشراف نخبة من المعلمين المجازين. التسجيل مفتوح في إدارة المسجد.' },
+        { image: imgUrl, title: '', text: '' }
+      ];
+
+  document.getElementById('pv-lang').value = lang;
+  document.getElementById('pv-theme').value = theme;
+  document.getElementById('pv-cnt').checked = cntOn;
+  document.getElementById('pv-pos').textContent = (slideIdx + 1) + ' / ' + samples.length;
+
+  function nav(overrides) {
+    var p = new URLSearchParams({
+      lang: overrides.lang !== undefined ? overrides.lang : lang,
+      theme: overrides.theme !== undefined ? overrides.theme : theme,
+      cnt: (overrides.cnt !== undefined ? overrides.cnt : cntOn) ? '1' : '0',
+      slide: String(overrides.slide !== undefined ? overrides.slide : slideIdx)
+    });
+    location.search = p.toString();
+  }
+  document.getElementById('pv-lang').addEventListener('change', function (e) { nav({ lang: e.target.value }); });
+  document.getElementById('pv-theme').addEventListener('change', function (e) { nav({ theme: e.target.value }); });
+  document.getElementById('pv-cnt').addEventListener('change', function (e) { nav({ cnt: e.target.checked }); });
+  document.getElementById('pv-prev').addEventListener('click', function () { nav({ slide: (slideIdx - 1 + samples.length) % samples.length }); });
+  document.getElementById('pv-next').addEventListener('click', function () { nav({ slide: (slideIdx + 1) % samples.length }); });
+
+  fetch('../languages/' + encodeURIComponent(lang) + '.json').then(function (r) { return r.json(); }).then(function (i18n) {
+    var rtl = i18n.dir === 'rtl';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+    // Rotate samples so the requested slide renders first immediately.
+    var rotated = samples.slice(slideIdx).concat(samples.slice(0, slideIdx));
+
+    var cfg = {
+      mode: 'mosque',
+      lang: lang,
+      city: 'Makkah',
+      country: 'SA',
+      lat: 21.4225,
+      lng: 39.8262,
+      elev: 277,
+      tz: 'Asia/Riyadh',
+      mosque: rtl ? 'مسجد النور' : 'Masjid An-Noor',
+      iqama: { fajr: 20, dhuhr: 15, asr: 15, maghrib: 10, isha: 15 },
+      blackout: false,
+      fridayMinutes: 0,
+      slides: true,
+      slidesEvery: 5,
+      slidesDuration: 20,
+      slidesCounter: cntOn,
+      slidesItems: rotated,
+      news: [],
+      background: '',
+      overlay: 0.65,
+      scale: 'normal',
+      wakeLock: false,
+      demo: 'slides',
+      i18n: i18n
+    };
+
+    var root = document.createElement('div');
+    var hasTheme = Object.keys(THEMES[theme] || {}).length > 0;
+    root.className = 'mihrab-screen is-standalone' + (hasTheme ? ' has-custom-colors' : '');
+    root.setAttribute('data-state', 'loading');
+    root.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    root.setAttribute('lang', lang);
+    root.setAttribute('data-scale', 'normal');
+    root.setAttribute('data-mode', 'mosque');
+    root.setAttribute('data-config', JSON.stringify(cfg));
+    var st = '--ms-overlay:0.65;';
+    Object.keys(THEMES[theme] || {}).forEach(function (k) { st += k + ':' + THEMES[theme][k] + ';'; });
+    root.setAttribute('style', st);
+
+    var elBg = document.createElement('div'); elBg.className = 'mihrab-screen__bg'; root.appendChild(elBg);
+    var elMain = document.createElement('div'); elMain.className = 'mihrab-screen__main';
+    elMain.innerHTML = '<div class="mihrab-screen__top"><div class="mihrab-screen__brand"><div class="mihrab-screen__mosque"></div></div><div class="mihrab-screen__dates"><div class="mihrab-screen__date"></div><div class="mihrab-screen__hijri"></div></div></div><div class="mihrab-screen__center"><div class="mihrab-screen__clock">--:--</div><div class="mihrab-screen__next"><span class="mihrab-screen__next-label"></span><span class="mihrab-screen__next-count"></span></div></div><div class="mihrab-screen__tiles"></div>';
+    root.appendChild(elMain);
+
+    var sl = document.createElement('div'); sl.className = 'mihrab-screen__slides'; sl.setAttribute('aria-live', 'polite');
+    var sbg = document.createElement('img'); sbg.className = 'mihrab-screen__slides-bg'; sbg.alt = ''; sbg.setAttribute('aria-hidden', 'true'); sbg.hidden = true;
+    sl.appendChild(sbg);
+    var top = document.createElement('div'); top.className = 'mihrab-screen__slides-top';
+    var meta = document.createElement('span'); meta.className = 'mihrab-screen__slides-meta';
+    var clk = document.createElement('span'); clk.className = 'mihrab-screen__slides-clock'; clk.textContent = '--:--';
+    var ix = document.createElement('span'); ix.className = 'mihrab-screen__slides-idx'; ix.hidden = true;
+    meta.appendChild(clk); meta.appendChild(ix); top.appendChild(meta);
+
+    var stage = document.createElement('div'); stage.className = 'mihrab-screen__slide-stage';
+    var media = document.createElement('div'); media.className = 'mihrab-screen__slide-media'; media.hidden = true;
+    var im = document.createElement('img'); im.className = 'mihrab-screen__slide-img'; im.alt = '';
+    media.appendChild(im);
+    var copy = document.createElement('div'); copy.className = 'mihrab-screen__slide-copy'; copy.hidden = true;
+    var orn = document.createElement('div'); orn.className = 'mihrab-screen__slide-orn'; orn.setAttribute('aria-hidden', 'true');
+    orn.appendChild(document.createElement('span')); orn.appendChild(document.createElement('i')); orn.appendChild(document.createElement('span'));
+    var ti = document.createElement('div'); ti.className = 'mihrab-screen__slide-title'; ti.hidden = true;
+    var ru = document.createElement('div'); ru.className = 'mihrab-screen__slide-rule'; ru.setAttribute('aria-hidden', 'true'); ru.hidden = true;
+    var tx = document.createElement('div'); tx.className = 'mihrab-screen__slide-text'; tx.hidden = true;
+    copy.appendChild(orn); copy.appendChild(ti); copy.appendChild(ru); copy.appendChild(tx);
+    stage.appendChild(media); stage.appendChild(copy);
+
+    var foot = document.createElement('div'); foot.className = 'mihrab-screen__slides-foot';
+    var bar = document.createElement('div'); bar.className = 'mihrab-screen__slides-bar'; bar.appendChild(document.createElement('span'));
+    foot.appendChild(bar);
+
+    sl.appendChild(top); sl.appendChild(stage); sl.appendChild(foot);
+    root.appendChild(sl);
+
+    var blk = document.createElement('div'); blk.className = 'mihrab-screen__black'; root.appendChild(blk);
+    var err = document.createElement('div'); err.className = 'mihrab-screen__error'; root.appendChild(err);
+    document.getElementById('mount').appendChild(root);
+
+    var sc = document.createElement('script');
+    sc.src = '../assets/mihrab-screen.js';
+    document.body.appendChild(sc);
+  });
+})();
+</script>
+</body>
+</html>

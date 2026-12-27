@@ -17,8 +17,8 @@
  "adhanOf": "{p} adhan in",
  "sunriseIn": "Sunrise in",
  "iqama": "Iqama",
- "iqamaIn": "Iqama in",
- "iqamaNow": "Iqama time",
+ "iqamaIn": "{p} iqama in",
+ "iqamaNow": "Time for {p} iqama",
  "fullscreen": "Full screen",
  "nojs": "Enable JavaScript to see prayer times.",
  "error": "Prayer times could not be calculated. Check the coordinates and time zone in the plugin settings."

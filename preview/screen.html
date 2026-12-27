@@ -42,13 +42,18 @@
   el.className = 'mihrab-screen is-standalone' + (cfg.background ? ' has-image' : '');
   el.setAttribute('data-state', 'loading'); el.dir = T.dir === 'rtl' ? 'rtl' : 'ltr'; document.documentElement.dir = el.dir; document.documentElement.lang = lang; el.lang = cfg.lang;
   el.setAttribute('data-scale', cfg.scale);
-  el.setAttribute('style', '--ms-overlay:' + cfg.overlay + ';' + (cfg.background ? '--ms-bg:url(' + cfg.background + ');' : ''));
+  el.setAttribute('style', '--ms-overlay:' + Number(cfg.overlay).toFixed(2) + ';');
   el.setAttribute('data-config', JSON.stringify(cfg));
-  el.innerHTML = '<div class="mihrab-screen__bg"></div><div class="mihrab-screen__shade"></div>' +
+  var bgHtml = '';
+  if (cfg.background && /^https?:\/\//i.test(cfg.background)) {
+    var safeBg = cfg.background.replace(/[&"<>]/g, function (c) { return { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[c]; });
+    bgHtml = '<img class="mihrab-screen__bg-img" src="' + safeBg + '" alt="" aria-hidden="true">';
+  }
+  el.innerHTML = '<div class="mihrab-screen__bg">' + bgHtml + '</div><div class="mihrab-screen__shade"></div>' +
     '<div class="mihrab-screen__main"><div class="mihrab-screen__top"><div class="mihrab-screen__mosque"' + (cfg.mosque.toLowerCase() === 'none' ? ' hidden' : '') + '>' + (cfg.mosque === '' ? T.title : cfg.mosque.toLowerCase() === 'none' ? '' : cfg.mosque) + '</div><div class="mihrab-screen__dates"><div class="mihrab-screen__date"></div><div class="mihrab-screen__hijri"></div></div></div>' +
     '<div class="mihrab-screen__center"><div class="mihrab-screen__clock">--:--</div><div class="mihrab-screen__next"><span class="mihrab-screen__next-label"></span><span class="mihrab-screen__next-count"></span></div>' +
     '<div class="mihrab-screen__iqama-view"><div class="mihrab-screen__big-name"></div><div class="mihrab-screen__big-label"></div><div class="mihrab-screen__big-count">--:--</div><div class="mihrab-screen__bar"><span></span></div></div></div>' +
-    '<div class="mihrab-screen__tiles">' + tiles + '</div><div class="mihrab-screen__credit"><a href="https://mihrabhub.com">Powered by Mihrab Prayer &#45; mihrabhub.com</a></div></div>' +
+    '<div class="mihrab-screen__tiles">' + tiles + '</div><div class="mihrab-screen__credit"><a href="https://mihrabhub.com">Powered by MihrabHub &#45; mihrabhub.com</a></div></div>' +
     '<div class="mihrab-screen__news" aria-hidden="true"><div class="mihrab-screen__news-track"></div></div><div class="mihrab-screen__black"></div><div class="mihrab-screen__error"></div><button type="button" class="mihrab-screen__fs"></button>';
   document.getElementById('host').replaceWith(el);
 })();

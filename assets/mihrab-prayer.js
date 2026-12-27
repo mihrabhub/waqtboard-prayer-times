@@ -31,6 +31,26 @@
     }).format(date);
   }
 
+  function buildDateInTz(dayStr, hmStr, tz) {
+    var dp = String(dayStr).split('-');
+    var tp = String(hmStr).split(':');
+    if (dp.length !== 3 || tp.length < 2) return null;
+    var y = parseInt(dp[0], 10), m = parseInt(dp[1], 10), d = parseInt(dp[2], 10);
+    var hh = parseInt(tp[0], 10), mm = parseInt(tp[1], 10);
+    if (!isFinite(y) || !isFinite(m) || !isFinite(d) || !isFinite(hh) || !isFinite(mm)) return null;
+    var targetMs = Date.UTC(y, m - 1, d, hh, mm, 0);
+    var fmt = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+    var guess = targetMs;
+    for (var i = 0; i < 2; i++) {
+      var parts = {};
+      fmt.formatToParts(new Date(guess)).forEach(function (pt) { parts[pt.type] = pt.value; });
+      var ch = parseInt(parts.hour, 10) % 24;
+      var asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, ch, +parts.minute, 0);
+      guess += (targetMs - asUtc);
+    }
+    return new Date(guess);
+  }
+
   function makeFmt(tz) {
     var f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
     return function (d) { return isDate(d) ? f.format(d) : '--:--'; };
@@ -90,9 +110,44 @@
       return;
     }
 
+    var timetable = null;
+    try {
+      var ttRaw = el.getAttribute('data-timetable');
+      if (ttRaw) { var ttParsed = JSON.parse(ttRaw); if (ttParsed && typeof ttParsed === 'object') timetable = ttParsed; }
+    } catch (e) { timetable = null; }
+
     var cache = {};
     function timesFor(day) {
-      if (!cache[day]) cache[day] = window.MihrabPrayer.appPrayerTimes(loc, {}, day, tz);
+      if (!cache[day]) {
+        var row = timetable && timetable[day];
+        if (row) {
+          var base = null;
+          var pick = function (k) {
+            var d = row[k] ? buildDateInTz(day, row[k], tz) : null;
+            if (!isDate(d)) {
+              if (!base) base = window.MihrabPrayer.appPrayerTimes(loc, {}, day, tz);
+              d = base ? base[k] : null;
+            }
+            return d;
+          };
+          var assembled = {
+            fajr: pick('fajr'),
+            sunrise: pick('sunrise'),
+            dhuhr: pick('dhuhr'),
+            asr: pick('asr'),
+            maghrib: pick('maghrib'),
+            isha: pick('isha')
+          };
+          var sane = true;
+          for (var i = 1; i < ORDER.length; i++) {
+            var prev = assembled[ORDER[i - 1]], cur = assembled[ORDER[i]];
+            if (!isDate(prev) || !isDate(cur) || cur.getTime() <= prev.getTime()) { sane = false; break; }
+          }
+          cache[day] = sane ? assembled : (base || window.MihrabPrayer.appPrayerTimes(loc, {}, day, tz));
+        } else {
+          cache[day] = window.MihrabPrayer.appPrayerTimes(loc, {}, day, tz);
+        }
+      }
       return cache[day];
     }
 
@@ -156,7 +211,9 @@
 
       if (renderedDay !== today && els.date) {
         var g = dateFmt.format(now);
-        var h = hijriFmt ? hijriFmt.format(new Date(now.getTime() + hijriShift)) : '';
+        var csvHijri = (timetable && timetable[today] && timetable[today].hijri) ? String(timetable[today].hijri) : '';
+        var h = csvHijri ? csvHijri : (hijriFmt ? hijriFmt.format(new Date(now.getTime() + hijriShift)) : '');
+        if (!csvHijri && lang === 'bn') h = h.replace(/যুগ\s*$/, 'হিজরি');
         els.date.textContent = h ? g + ' · ' + h : g;
       }
       renderedDay = today;

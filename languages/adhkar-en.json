@@ -1,0 +1,57 @@
+{
+  "istighfar": {
+    "tr": "Astaghfirul-lah, Astaghfirul-lah, Astaghfirul-lah. Allahumma antas-salam waminkas-salam, tabarakta ya thal-jalali wal-ikram.",
+    "meaning": "I ask Allah for forgiveness. O Allah, You are As-Salam and from You is all peace, blessed are You, O Possessor of majesty and honour. (As-Salam: The One Who is free from all defects and deficiencies.)",
+    "src": "Muslim 1/414"
+  },
+  "tahlil1": {
+    "tr": "La ilaha illal-lahu wahdahu la shareeka lah, lahul-mulku walahul-hamd, wahuwa AAala kulli shayin qadeer, allahumma la maniAAa lima aAAtayt, wala muAAtiya lima manaAAt, wala yanfaAAu thal-jaddi minkal-jad.",
+    "meaning": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise and He is over all things omnipotent. O Allah, none can prevent what You have willed to bestow and none can bestow what You have willed to prevent, and no wealth or majesty can benefit anyone, as from You is all wealth and majesty.",
+    "src": "Al-Bukhari 1/255 & Muslim 1/414"
+  },
+  "tahlil2": {
+    "tr": "La ilaha illal-lah, wahdahu la shareeka lah, lahul-mulku walahul-hamd, wahuwa AAala kulli shayin qadeer. la hawla wala quwwata illa billah, la ilaha illal-lah, wala naAAbudu illa iyyah, lahun-niAAmatu walahul-fadl walahuth-thana-ol-hasan, la ilaha illal-lah mukhliseena lahud-deen walaw karihal-kafiroon.",
+    "meaning": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise and He is over all things omnipotent. There is no might nor power except with Allah, none has the right to be worshipped except Allah and we worship none except Him. For Him is all favour, grace, and glorious praise. None has the right to be worshipped except Allah and we are sincere in faith and devotion to Him although the disbelievers detest it.",
+    "src": "Muslim 1/415"
+  },
+  "tasbih33": {
+    "tr": "Subhanal-lah walhamdu lillah, wallahu akbar.",
+    "meaning": "How perfect Allah is, all praise is for Allah, and Allah is the greatest.",
+    "src": "Muslim 1/418"
+  },
+  "tamam100": {
+    "tr": "La ilaha illal-lahu wahdahu la shareeka lah, lahul-mulku walahul-hamd, wahuwa AAala kulli shayin qadeer.",
+    "meaning": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise and He is over all things omnipotent.",
+    "src": "Muslim 1/418"
+  },
+  "kursi": {
+    "tr": "",
+    "meaning": "It is also from the Sunnah to recite Aayat ul-Kursee after each prayer: [Soorah al-Baqarah, Aayah 255]",
+    "src": "An-Nasa'i"
+  },
+  "ikhlas": {
+    "tr": "",
+    "meaning": "The following three Soorahs should be recited once after Zuhr, 'Asr and 'Ishaa prayers and thrice after the Fajr and Maghrib prayers. [Soorah al-Ikhlaas (112)]",
+    "src": "Abu Dawud 2/86 & An-Nasa'i 3/68"
+  },
+  "falaq": {
+    "tr": "",
+    "meaning": "The following three Soorahs should be recited once after Zuhr, 'Asr and 'Ishaa prayers and thrice after the Fajr and Maghrib prayers. [Soorah al-Falaq (113)]",
+    "src": "Abu Dawud 2/86 & An-Nasa'i 3/68"
+  },
+  "nas": {
+    "tr": "",
+    "meaning": "The following three Soorahs should be recited once after Zuhr, 'Asr and 'Ishaa prayers and thrice after the Fajr and Maghrib prayers. [Soorah an-Naas (114)]",
+    "src": "Abu Dawud 2/86 & An-Nasa'i 3/68"
+  },
+  "tahlil10": {
+    "tr": "La ilaha illal-lahu wahdahu la shareeka lah, lahul-mulku walahul-hamd, yuhyee wayumeet, wahuwa AAala kulli shayin qadeer.",
+    "meaning": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, He gives life and causes death and He is over all things omnipotent.",
+    "src": "At-Tirmidhi 5/515 & Ahmad 4/227"
+  },
+  "fajr_dua": {
+    "tr": "Allahumma innee as-aluka AAilman nafiAAan, warizqan tayyiban, waAAamalan mutaqabbalan.",
+    "meaning": "O Allah, I ask You for knowledge which is beneficial and sustenance which is good, and deeds which are acceptable.",
+    "src": "Ibn Majah"
+  }
+}

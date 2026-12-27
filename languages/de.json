@@ -17,8 +17,8 @@
  "adhanOf": "Adhan {p} in",
  "sunriseIn": "Sonnenaufgang in",
  "iqama": "Iqama",
- "iqamaIn": "Iqama in",
- "iqamaNow": "Zeit für die Iqama",
+ "iqamaIn": "Iqama für {p} in",
+ "iqamaNow": "Zeit für das {p}-Iqama",
  "fullscreen": "Vollbild",
  "nojs": "Aktivieren Sie JavaScript, um die Gebetszeiten zu sehen.",
  "error": "Die Gebetszeiten konnten nicht berechnet werden. Prüfen Sie Koordinaten und Zeitzone in den Plugin-Einstellungen."

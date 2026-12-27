@@ -17,8 +17,8 @@
  "adhanOf": "Azan {p} dalam",
  "sunriseIn": "Syuruk dalam",
  "iqama": "Iqamah",
- "iqamaIn": "Iqamah dalam",
- "iqamaNow": "Waktu iqamah",
+ "iqamaIn": "Iqamah {p} dalam",
+ "iqamaNow": "Tiba waktu iqamah solat {p}",
  "fullscreen": "Skrin penuh",
  "nojs": "Aktifkan JavaScript untuk melihat waktu solat.",
  "error": "Waktu solat tidak dapat dikira. Semak koordinat dan zon waktu dalam tetapan pemalam."

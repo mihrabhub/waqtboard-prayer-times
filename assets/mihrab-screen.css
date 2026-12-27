@@ -13,7 +13,6 @@
   --ms-glass: rgba(7, 38, 32, 0.55);
   --ms-glass-line: rgba(255, 255, 255, 0.16);
   --ms-overlay: 0.65;
-  --ms-bg: none;
   --ms-scale: 1;
 
   container-type: inline-size;
@@ -30,9 +29,10 @@
   font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
   line-height: 1.25;
   text-align: center;
-  --u: calc(min(1cqw, 1.9vh) * var(--ms-scale));
+  --u: min(calc(1cqw * var(--ms-scale)), 1.75vh);
   font-size: calc(var(--u) * 2);
 }
+.mihrab-screen.has-news { --u: min(calc(1cqw * var(--ms-scale)), 1.62vh); }
 .mihrab-screen[data-scale="large"] { --ms-scale: 1.15; }
 .mihrab-screen:fullscreen,
 .mihrab-screen.is-standalone {
@@ -62,11 +62,26 @@
   z-index: -1;
 }
 .mihrab-screen__bg {
+  overflow: hidden;
   background:
-    var(--ms-bg) center / cover no-repeat,
     radial-gradient(90% 70% at 85% 0%, rgba(89, 229, 181, 0.22), transparent 60%),
     radial-gradient(70% 60% at 0% 100%, rgba(15, 110, 86, 0.55), transparent 70%),
     linear-gradient(160deg, #0f5a47, #072620 70%);
+}
+.mihrab-screen__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s ease, filter 0.6s ease, transform 0.6s ease;
+}
+.mihrab-screen__bg-img.is-active { opacity: 1; }
+.mihrab-screen.has-image[data-state="slides"] .mihrab-screen__bg-img.is-active {
+  filter: blur(16px) brightness(0.72);
+  transform: scale(1.06);
 }
 .mihrab-screen:not(.has-image) .mihrab-screen__bg::after {
   /* subtle geometric lattice (no stars) */
@@ -79,27 +94,84 @@
     repeating-linear-gradient(-45deg, #fff 0 1px, transparent 1px 48px);
 }
 .mihrab-screen__shade {
-  background: linear-gradient(180deg, rgba(4, 20, 16, calc(var(--ms-overlay) * 0.8)), rgba(4, 20, 16, var(--ms-overlay)));
+  background: linear-gradient(180deg, rgba(8, 12, 11, calc(var(--ms-overlay) * 0.82)), rgba(8, 12, 11, var(--ms-overlay)));
 }
 .mihrab-screen:not(.has-image) .mihrab-screen__shade { display: none; }
-.mihrab-screen.has-image { --ms-glass: rgba(4, 22, 18, 0.66); }
+.mihrab-screen.has-image { --ms-glass: rgba(6, 28, 22, 0.74); }
+.mihrab-screen.has-image .mihrab-screen__main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 28%;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(4, 20, 16, 0.54), transparent);
+}
+.mihrab-screen.has-image .mihrab-screen__mosque,
+.mihrab-screen.has-image .mihrab-screen__dates,
+.mihrab-screen.has-image .mihrab-screen__note {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+.mihrab-screen.has-image .mihrab-screen__hijri { color: #8ef7d1; }
+.mihrab-screen.has-image .mihrab-screen__clock {
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 2.2);
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(4, 20, 16, 0.44), transparent);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 8px 28px rgba(0, 0, 0, 0.58);
+}
+.mihrab-screen.has-image .mihrab-screen__next {
+  background: rgba(6, 28, 22, 0.8);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mihrab-screen.has-image .mihrab-screen__next-count { color: #8ef7d1; }
+.mihrab-screen.has-image .mihrab-screen__tile {
+  background: rgba(6, 28, 22, 0.76);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mihrab-screen.has-image .mihrab-screen__tile.is-next {
+  background: rgba(11, 74, 58, 0.94);
+  border-color: #59e5b5;
+  box-shadow: 0 0 0 1px rgba(89, 229, 181, 0.4), 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, 0.38);
+}
+.mihrab-screen.has-image .mihrab-screen__tile.is-next .mihrab-screen__tile-name,
+.mihrab-screen.has-image .mihrab-screen__tile.is-next .mihrab-screen__iqama { color: #8ef7d1; }
+.mihrab-screen.has-image .mihrab-screen__tile.is-next .mihrab-screen__adhan { color: #ffffff; }
 
 /* ---- normal view ---- */
 .mihrab-screen__main {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: calc(var(--u) * 1.6);
-  padding: calc(var(--u) * 3) calc(var(--u) * 3.5) calc(var(--u) * 2);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: calc(var(--u) * 1.2);
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 3.5) calc(var(--u) * 1.6);
+  overflow: hidden;
 }
-.mihrab-screen.has-news .mihrab-screen__main { padding-block-end: calc(var(--u) * 6.5); }
+.mihrab-screen.has-news .mihrab-screen__main {
+  inset-block-end: calc(var(--u) * 5);
+  padding-block-end: calc(var(--u) * 1.1);
+}
+.mihrab-screen[data-scale="large"].has-news .mihrab-screen__main {
+  gap: calc(var(--u) * 0.9);
+  padding-block-start: calc(var(--u) * 1.8);
+}
 .mihrab-screen__top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: calc(var(--u) * 2);
   text-align: start;
+}
+.mihrab-screen__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 0.25);
+  min-inline-size: 0;
 }
 .mihrab-screen__mosque {
   font-size: calc(var(--u) * 3.4);
@@ -107,11 +179,28 @@
   line-height: 1.15;
 }
 .mihrab-screen__dates {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--u) * 0.15);
+  min-inline-size: 0;
   text-align: end;
   font-size: calc(var(--u) * 1.9);
   color: var(--ms-muted);
   line-height: 1.4;
 }
+.mihrab-screen__note {
+  font-size: calc(var(--u) * 1.45);
+  font-weight: 500;
+  color: var(--ms-muted);
+  line-height: 1.3;
+  max-inline-size: 42ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mihrab-screen__note--mosque { font-size: calc(var(--u) * 1.65); }
+.mihrab-screen__note--date { font-size: calc(var(--u) * 1.35); }
 .mihrab-screen__hijri { color: var(--ms-mint); font-weight: 600; }
 
 .mihrab-screen__center {
@@ -259,66 +348,646 @@
 @keyframes mihrab-screen-ticker { to { transform: translateX(-50%); } }
 @keyframes mihrab-screen-ticker-rtl { to { transform: translateX(50%); } }
 
-/* ---- iqama countdown / after iqama (replaces the clock, the rest stays) ---- */
+/* ---- iqama countdown / after iqama (focus mode: hides tiles & ticker, neutral photo-proof glass) ---- */
+.mihrab-screen[data-state="iqama"] .mihrab-screen__tiles,
+.mihrab-screen[data-state="iqama"] .mihrab-screen__news,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__tiles,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__news { display: none; }
+.mihrab-screen[data-state="iqama"] .mihrab-screen__main,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__main {
+  inset-block-end: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-block-end: calc(var(--u) * 2.2);
+}
+.mihrab-screen[data-state="iqama"] .mihrab-screen__top,
+.mihrab-screen[data-state="iqama-now"] .mihrab-screen__top { opacity: 0.72; }
 .mihrab-screen__iqama-view {
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--u) * 0.6);
+  gap: calc(var(--u) * 1.6);
+  min-inline-size: min(84%, calc(var(--u) * 58));
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 4);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.mihrab-screen.has-image .mihrab-screen__iqama-view {
+  background: radial-gradient(closest-side, rgba(6, 10, 10, 0.44), rgba(6, 10, 10, 0.16) 66%, transparent 100%);
 }
 .mihrab-screen__big-name {
-  font-size: calc(var(--u) * 4.2);
+  order: 1;
+  font-size: calc(var(--u) * 3.4);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
+.mihrab-screen__big-name:empty { display: none; }
 .mihrab-screen__big-label {
-  font-size: calc(var(--u) * 2.6);
-  color: var(--ms-muted);
-}
-.mihrab-screen__big-count {
-  direction: ltr;
-  unicode-bidi: isolate;
-  font-size: calc(var(--u) * 12);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--ms-mint);
-  text-shadow: 0 0.05em 0.35em rgba(0, 0, 0, 0.35);
-  transition: color 0.4s ease;
+  order: 1;
+  font-size: calc(var(--u) * 3.6);
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 .mihrab-screen__bar {
-  inline-size: min(60%, calc(var(--u) * 70));
-  block-size: calc(var(--u) * 0.8);
-  margin-block-start: calc(var(--u) * 0.6);
+  order: 2;
+  inline-size: min(100%, calc(var(--u) * 48));
+  block-size: calc(var(--u) * 0.85);
+  margin: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
 .mihrab-screen__bar > span {
   display: block;
   block-size: 100%;
-  background: var(--ms-mint);
-  transition: transform 1s linear, background-color 0.4s ease;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), #ffffff);
+  transition: transform 1s linear, box-shadow 0.4s ease;
 }
 .mihrab-screen[dir="rtl"] .mihrab-screen__bar > span { transform-origin: right; }
 .mihrab-screen[dir="ltr"] .mihrab-screen__bar > span { transform-origin: left; }
-.mihrab-screen.is-final .mihrab-screen__big-count { color: #ffd27a; }
-.mihrab-screen.is-final .mihrab-screen__bar > span { background: #ffd27a; }
-
-/* after the iqama: blinking title, elapsed time shown with a minus sign, no bar */
-.mihrab-screen.is-now .mihrab-screen__bar { display: none; }
-.mihrab-screen.is-now .mihrab-screen__big-label {
-  font-size: calc(var(--u) * 5);
+.mihrab-screen__big-count {
+  order: 3;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: calc(var(--u) * 14);
   font-weight: 700;
-  color: var(--ms-mint);
-  animation: mihrab-screen-blink 2.4s ease-in-out infinite;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.42);
 }
-.mihrab-screen.is-now .mihrab-screen__big-count { color: var(--ms-ink); }
-@keyframes mihrab-screen-blink {
+/* Final 60 seconds: keep clean white digits & bar without heavy glow */
+.mihrab-screen.is-final .mihrab-screen__big-count {
+  color: #ffffff;
+}
+.mihrab-screen.is-final .mihrab-screen__bar > span {
+  background: #ffffff;
+}
+
+/* after the iqama: keep the exact same layout (bar stays empty & visible, only the message fades gently) */
+.mihrab-screen.is-now .mihrab-screen__iqama-view { animation: none; }
+.mihrab-screen.is-now .mihrab-screen__big-label {
+  animation: mihrab-screen-zero 1.4s ease-in-out infinite;
+}
+@keyframes mihrab-screen-zero {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.15; }
+  50% { opacity: 0.12; }
 }
+
+/* ---- post-prayer adhkar (calm dedicated background derived from theme palette) ---- */
+.mihrab-screen__adhkar {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 4.5) calc(var(--u) * 2.6);
+  overflow: hidden;
+  color: var(--ms-ink);
+  background:
+    radial-gradient(85% 65% at 50% 18%, color-mix(in srgb, var(--ms-mint) 14%, transparent), transparent 65%),
+    radial-gradient(75% 60% at 50% 100%, color-mix(in srgb, var(--ms-mint) 8%, transparent), transparent 72%),
+    var(--ms-deep);
+}
+.mihrab-screen__adhkar-top,
+.mihrab-screen__adhkar-body,
+.mihrab-screen__adhkar-foot { position: relative; z-index: 1; }
+.mihrab-screen__adhkar-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 1.9);
+  color: var(--ms-muted);
+}
+.mihrab-screen__adhkar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.6);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.mihrab-screen__adhkar-clock { font-weight: 700; color: var(--ms-ink); }
+.mihrab-screen__adhkar-idx {
+  padding: 0.18em 0.7em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ms-mint) 35%, transparent);
+  background: color-mix(in srgb, var(--ms-mint) 12%, transparent);
+  color: var(--ms-mint);
+  font-weight: 600;
+  font-size: 0.85em;
+}
+.mihrab-screen__adhkar-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  padding-block: calc(var(--u) * 1.2);
+  transition: opacity 0.5s ease;
+}
+.mihrab-screen__adhkar-body.is-fading { opacity: 0; }
+.mihrab-screen__adhkar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1.6);
+  inline-size: min(92%, calc(var(--u) * 84));
+  padding: calc(var(--u) * 3.2) calc(var(--u) * 4.4);
+  border-radius: calc(var(--u) * 2.4);
+  background: color-mix(in srgb, var(--ms-ink) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ms-ink) 14%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 4) rgba(0, 0, 0, 0.22);
+}
+.mihrab-screen__adhkar-rep {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22em 0.9em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ms-mint) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ms-mint) 48%, transparent);
+  color: var(--ms-mint);
+  font-size: calc(var(--u) * 2.0);
+  font-weight: 700;
+  direction: ltr;
+}
+.mihrab-screen__adhkar-sep {
+  inline-size: min(40%, calc(var(--u) * 24));
+  block-size: 1px;
+  background: color-mix(in srgb, var(--ms-ink) 18%, transparent);
+}
+.mihrab-screen__adhkar-rep[hidden],
+.mihrab-screen__adhkar-ar[hidden],
+.mihrab-screen__adhkar-sep[hidden],
+.mihrab-screen__adhkar-tr[hidden],
+.mihrab-screen__adhkar-mean[hidden] { display: none; }
+.mihrab-screen__adhkar-ar {
+  font-size: calc(var(--u) * 4.0);
+  font-weight: 600;
+  line-height: 1.75;
+  text-wrap: balance;
+  color: var(--ms-ink);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+}
+.mihrab-screen__adhkar-ar.is-long { font-size: calc(var(--u) * 3.2); line-height: 1.7; }
+.mihrab-screen__adhkar-ar.is-quran {
+  font-family: "Amiri Quran", "Scheherazade New", "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  font-weight: 400;
+  line-height: 1.9;
+  font-size: calc(var(--u) * 4.3);
+}
+.mihrab-screen__adhkar-ar.is-quran.is-long { font-size: calc(var(--u) * 3.0); line-height: 1.85; }
+.mihrab-screen__adhkar-body.is-dense .mihrab-screen__adhkar-card {
+  gap: calc(var(--u) * 0.75);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 3.0);
+}
+.mihrab-screen__adhkar-body.is-dense .mihrab-screen__adhkar-ar.is-quran.is-long {
+  font-size: calc(var(--u) * 2.35);
+  line-height: 1.55;
+}
+.mihrab-screen__adhkar-body.is-dense .mihrab-screen__adhkar-tr {
+  font-size: calc(var(--u) * 1.28);
+  line-height: 1.35;
+  max-inline-size: 98ch;
+}
+.mihrab-screen__adhkar-body.is-dense .mihrab-screen__adhkar-mean {
+  font-size: calc(var(--u) * 1.36);
+  line-height: 1.35;
+  max-inline-size: 98ch;
+}
+.mihrab-screen__adhkar-tr {
+  font-size: calc(var(--u) * 1.85);
+  line-height: 1.5;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ms-mint) 82%, var(--ms-ink));
+  max-inline-size: 72ch;
+}
+.mihrab-screen__adhkar-mean {
+  font-size: calc(var(--u) * 2.05);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ms-muted);
+  max-inline-size: 72ch;
+}
+.mihrab-screen__adhkar-mean.is-primary {
+  font-size: calc(var(--u) * 3.1);
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--ms-ink);
+  max-inline-size: 46ch;
+}
+.mihrab-screen__adhkar-mean.is-primary.is-long {
+  font-size: calc(var(--u) * 2.25);
+  line-height: 1.5;
+  max-inline-size: 64ch;
+}
+.mihrab-screen__adhkar-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 1.1);
+}
+.mihrab-screen__adhkar-src {
+  font-size: calc(var(--u) * 1.55);
+  color: var(--ms-muted);
+  font-weight: 500;
+}
+.mihrab-screen__adhkar-bar {
+  inline-size: min(100%, calc(var(--u) * 62));
+  block-size: calc(var(--u) * 0.45);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ms-ink) 16%, transparent);
+  overflow: hidden;
+}
+.mihrab-screen__adhkar-bar > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--ms-mint);
+  transform-origin: left;
+  will-change: transform;
+}
+.mihrab-screen[dir="rtl"] .mihrab-screen__adhkar-bar > span { transform-origin: right; }
+
+/* ---- announcement slides (dynamic editorial poster layer derived from theme palette) ---- */
+.mihrab-screen__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 4.2) calc(var(--u) * 2.4);
+  overflow: hidden;
+  color: var(--ms-ink);
+  background:
+    radial-gradient(90% 70% at 15% 10%, color-mix(in srgb, var(--ms-mint) 18%, transparent), transparent 60%),
+    radial-gradient(85% 65% at 88% 92%, color-mix(in srgb, var(--ms-mint) 14%, transparent), transparent 62%),
+    var(--ms-deep);
+}
+.mihrab-screen.has-image .mihrab-screen__slides { background: transparent; }
+.mihrab-screen__slides-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px) brightness(0.48) saturate(1.15);
+  transform: scale(1.12) translateZ(0);
+  will-change: transform, opacity;
+  z-index: 0;
+  pointer-events: none;
+}
+.mihrab-screen__slides-bg[hidden],
+.mihrab-screen__slides-idx[hidden] { display: none; }
+.mihrab-screen[data-state="slides"] .mihrab-screen__slides {
+  animation: mihrab-screen-slides-open 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mihrab-screen__slides::before,
+.mihrab-screen__slides::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(calc(var(--u) * 4.5));
+  animation: mihrab-screen-slide-orb 14s ease-in-out infinite alternate;
+}
+.mihrab-screen__slides::before {
+  inline-size: calc(var(--u) * 42);
+  block-size: calc(var(--u) * 42);
+  inset-block-start: calc(var(--u) * -12);
+  inset-inline-start: calc(var(--u) * -8);
+  background: color-mix(in srgb, var(--ms-mint) 22%, transparent);
+}
+.mihrab-screen__slides::after {
+  inline-size: calc(var(--u) * 36);
+  block-size: calc(var(--u) * 36);
+  inset-block-end: calc(var(--u) * -10);
+  inset-inline-end: calc(var(--u) * -6);
+  background: color-mix(in srgb, var(--ms-mint) 15%, transparent);
+  animation-delay: -7s;
+}
+.mihrab-screen__slides-top,
+.mihrab-screen__slide-stage,
+.mihrab-screen__slides-foot { position: relative; z-index: 1; }
+.mihrab-screen__slides-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: calc(var(--u) * 1.9);
+  color: var(--ms-muted);
+}
+.mihrab-screen__slides-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.6);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.mihrab-screen__slides-clock { font-weight: 700; color: var(--ms-ink); }
+.mihrab-screen__slides-idx {
+  padding: 0.18em 0.7em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ms-mint) 40%, transparent);
+  background: color-mix(in srgb, var(--ms-mint) 15%, transparent);
+  color: var(--ms-mint);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.mihrab-screen__slide-stage {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3.2);
+  padding-block: calc(var(--u) * 1.2);
+  will-change: transform, opacity;
+  transition: opacity 0.16s ease;
+}
+.mihrab-screen__slide-stage.is-fading { opacity: 0; }
+.mihrab-screen__slide-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-block-size: 100%;
+}
+.mihrab-screen__slide-media[hidden],
+.mihrab-screen__slide-copy[hidden],
+.mihrab-screen__slide-title[hidden],
+.mihrab-screen__slide-rule[hidden],
+.mihrab-screen__slide-text[hidden] { display: none; }
+.mihrab-screen__slide-img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  border-radius: calc(var(--u) * 1.8);
+  border: 1px solid color-mix(in srgb, var(--ms-mint) 24%, transparent);
+  box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 4) rgba(0, 0, 0, 0.34);
+  will-change: transform, opacity;
+}
+.mihrab-screen__slide-copy {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1.4);
+  padding: calc(var(--u) * 3.2) calc(var(--u) * 4.4);
+  border-radius: calc(var(--u) * 2.4);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--ms-mint) 14%, transparent), color-mix(in srgb, var(--ms-deep) 68%, transparent));
+  border: 1px solid color-mix(in srgb, var(--ms-mint) 28%, transparent);
+  border-block-start: 3px solid var(--ms-mint);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ms-ink) 16%, transparent),
+    0 calc(var(--u) * 1.6) calc(var(--u) * 4.4) rgba(0, 0, 0, 0.32),
+    0 0 calc(var(--u) * 3.6) color-mix(in srgb, var(--ms-mint) 14%, transparent);
+  min-inline-size: 0;
+}
+.mihrab-screen__slide-copy::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, color-mix(in srgb, var(--ms-ink) 12%, transparent) 50%, transparent 62%);
+  transform: translateX(-70%);
+}
+.mihrab-screen__slide-orn {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+  inline-size: min(46%, calc(var(--u) * 22));
+}
+.mihrab-screen__slide-orn span {
+  flex: 1;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--ms-mint));
+}
+.mihrab-screen__slide-orn span:last-child {
+  background: linear-gradient(270deg, transparent, var(--ms-mint));
+}
+.mihrab-screen__slide-orn i {
+  inline-size: calc(var(--u) * 0.95);
+  block-size: calc(var(--u) * 0.95);
+  background: var(--ms-mint);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  box-shadow: 0 0 calc(var(--u) * 1.2) color-mix(in srgb, var(--ms-mint) 70%, transparent);
+  animation: mihrab-screen-slide-pulse 3.2s ease-in-out infinite;
+}
+.mihrab-screen__slide-title {
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--ms-ink);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--ms-mint) 24%, rgba(0, 0, 0, 0.35));
+  text-wrap: balance;
+}
+.mihrab-screen__slide-rule {
+  inline-size: min(36%, calc(var(--u) * 18));
+  block-size: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--ms-mint), transparent);
+  transform-origin: center;
+}
+.mihrab-screen__slide-text {
+  font-size: calc(var(--u) * 2.65);
+  font-weight: 500;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ms-ink) 92%, transparent);
+  white-space: pre-line;
+  text-wrap: balance;
+}
+/* Smooth Arabic-safe word reveal (preserves cursive joining) */
+.mihrab-screen__word {
+  display: inline-block;
+  animation: mihrab-screen-word-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Shimmering top bar + repeating sheen & gentle float */
+.mihrab-screen__slide-copy::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ms-mint), color-mix(in srgb, var(--ms-ink) 75%, var(--ms-mint)), var(--ms-mint), transparent);
+  background-size: 220% 100%;
+  opacity: 0;
+}
+.mihrab-screen__slide-stage[data-loop="float_sheen"] .mihrab-screen__slide-copy,
+.mihrab-screen__slide-stage[data-loop="float_sheen"].is-img-only .mihrab-screen__slide-img {
+  animation: mihrab-screen-slide-float 6s ease-in-out infinite;
+}
+.mihrab-screen__slide-stage[data-loop="float_sheen"] .mihrab-screen__slide-copy::after,
+.mihrab-screen__slide-stage[data-loop="sheen"] .mihrab-screen__slide-copy::after {
+  animation: mihrab-screen-slide-sheen-loop 4.8s ease-in-out infinite;
+}
+.mihrab-screen__slide-stage[data-loop="float_sheen"] .mihrab-screen__slide-copy::before,
+.mihrab-screen__slide-stage[data-loop="sheen"] .mihrab-screen__slide-copy::before {
+  opacity: 1;
+  animation: mihrab-screen-slide-shimmer 3.6s linear infinite;
+}
+/* Entrance variants */
+.mihrab-screen__slide-stage.is-enter[data-in="soft"] .mihrab-screen__slide-img {
+  animation: mihrab-screen-slide-scale 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mihrab-screen__slide-stage.is-enter[data-in="zoom"] .mihrab-screen__slide-copy,
+.mihrab-screen__slide-stage.is-enter[data-in="zoom"] .mihrab-screen__slide-img {
+  animation: mihrab-screen-slide-scale 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mihrab-screen__slide-stage.is-enter[data-in="up"] .mihrab-screen__slide-copy,
+.mihrab-screen__slide-stage.is-enter[data-in="up"] .mihrab-screen__slide-img {
+  animation: mihrab-screen-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mihrab-screen__slide-stage.is-enter[data-in="fade"] .mihrab-screen__slide-copy,
+.mihrab-screen__slide-stage.is-enter[data-in="fade"] .mihrab-screen__slide-img {
+  animation: mihrab-screen-word-in 0.55s ease both;
+}
+.mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-orn {
+  animation: mihrab-screen-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-title {
+  animation: mihrab-screen-slide-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-rule {
+  animation: mihrab-screen-slide-rule 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-text {
+  animation: mihrab-screen-slide-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+/* Exit variants */
+.mihrab-screen__slide-stage.is-fading[data-out="slide"] {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * -2));
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+@keyframes mihrab-screen-slides-open {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes mihrab-screen-word-in {
+  from { opacity: 0; transform: translateY(calc(var(--u) * 0.5)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mihrab-screen-slide-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(var(--u) * -0.9)); }
+}
+@keyframes mihrab-screen-slide-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes mihrab-screen-slide-sheen-loop {
+  0% { transform: translateX(-75%); }
+  30% { transform: translateX(75%); }
+  100% { transform: translateX(75%); }
+}
+@keyframes mihrab-screen-slide-orb {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(calc(var(--u) * 4), calc(var(--u) * 3)) scale(1.12); }
+}
+@keyframes mihrab-screen-slide-pulse {
+  0%, 100% { opacity: 1; transform: rotate(45deg) scale(1); }
+  50% { opacity: 0.6; transform: rotate(45deg) scale(0.84); }
+}
+@keyframes mihrab-screen-slide-sheen {
+  from { transform: translateX(-70%); }
+  to { transform: translateX(70%); }
+}
+@keyframes mihrab-screen-slide-up {
+  from { opacity: 0; transform: translateY(calc(var(--u) * 1.6)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mihrab-screen-slide-scale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes mihrab-screen-slide-rule {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+/* Auto layout modes */
+.mihrab-screen__slide-stage.is-img-only .mihrab-screen__slide-media { inline-size: 100%; block-size: 100%; }
+.mihrab-screen__slide-stage.is-text-only .mihrab-screen__slide-copy { inline-size: min(88%, calc(var(--u) * 78)); }
+.mihrab-screen__slide-stage.is-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 2.8);
+  max-inline-size: min(92%, calc(var(--u) * 86));
+  margin-inline: auto;
+  padding: calc(var(--u) * 2.6);
+  border-radius: calc(var(--u) * 2.2);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--ms-mint) 14%, transparent), color-mix(in srgb, var(--ms-deep) 78%, rgba(4, 12, 10, 0.85)));
+  border: 1px solid color-mix(in srgb, var(--ms-mint) 34%, rgba(255, 255, 255, 0.18));
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+}
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-media { inline-size: 100%; block-size: 100%; }
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-img {
+  border-radius: calc(var(--u) * 1.4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-copy {
+  align-items: flex-start;
+  text-align: start;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 0.6);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-copy::before,
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-copy::after { display: none; }
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-orn { inline-size: min(54%, calc(var(--u) * 18)); }
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-orn span:first-child { display: none; }
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-title { font-size: calc(var(--u) * 3.8); }
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-rule { transform-origin: start; }
+.mihrab-screen__slide-stage.is-split .mihrab-screen__slide-text { font-size: calc(var(--u) * 2.3); }
+.mihrab-screen__slides-foot {
+  display: flex;
+  justify-content: center;
+}
+.mihrab-screen__slides-bar {
+  inline-size: min(100%, calc(var(--u) * 62));
+  block-size: calc(var(--u) * 0.45);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ms-ink) 16%, transparent);
+  overflow: hidden;
+}
+.mihrab-screen__slides-bar > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--ms-mint);
+  transform-origin: left;
+  will-change: transform;
+}
+.mihrab-screen[dir="rtl"] .mihrab-screen__slides-bar > span { transform-origin: right; }
 
 /* ---- blackout ---- */
 .mihrab-screen__black {
@@ -353,6 +1022,12 @@
 .mihrab-screen[data-state="iqama"] .mihrab-screen__iqama-view,
 .mihrab-screen[data-state="iqama-now"] .mihrab-screen__iqama-view,
 .mihrab-screen[data-state="error"] .mihrab-screen__error { display: flex; }
+.mihrab-screen[data-state="adhkar"] .mihrab-screen__adhkar { display: flex; }
+.mihrab-screen[data-state="adhkar"] .mihrab-screen__main,
+.mihrab-screen[data-state="adhkar"] .mihrab-screen__news { display: none; }
+.mihrab-screen[data-state="slides"] .mihrab-screen__slides { display: flex; }
+.mihrab-screen[data-state="slides"] .mihrab-screen__main,
+.mihrab-screen[data-state="slides"] .mihrab-screen__news { display: none; }
 .mihrab-screen[data-state="blackout"] .mihrab-screen__black { display: block; }
 .mihrab-screen[data-state="blackout"] .mihrab-screen__news,
 .mihrab-screen[data-state="blackout"] .mihrab-screen__fs { display: none; }
@@ -361,7 +1036,7 @@
 .mihrab-screen .mihrab-screen__fs {
   position: absolute;
   inset-block-start: calc(var(--u) * 1);
-  inset-inline-start: 50%;
+  left: 50%;
   translate: -50% 0;
   z-index: 6;
   padding: 0.5em 1.2em;
@@ -384,13 +1059,70 @@
   .mihrab-screen { aspect-ratio: 9 / 16; --u: calc(min(1.6cqw, 1.2vh) * var(--ms-scale)); }
   .mihrab-screen.is-standalone, .mihrab-screen:fullscreen { aspect-ratio: auto; }
   .mihrab-screen__tiles { grid-template-columns: repeat(2, 1fr); }
-  .mihrab-screen__top { flex-direction: column; text-align: center; }
-  .mihrab-screen__dates { text-align: center; }
+  .mihrab-screen__top { flex-direction: column; align-items: center; text-align: center; }
+  .mihrab-screen__brand { align-items: center; }
+  .mihrab-screen__dates { align-items: center; text-align: center; }
 }
 
-.mihrab-screen__mosque[hidden] { display: block; visibility: hidden; }
+.mihrab-screen__mosque[hidden] { display: none; }
 
+/* ---- custom 5-layer mosque screen palette (color_bg/accent/text/tiles/news) ---- */
+.mihrab-screen.has-custom-colors {
+  --ms-deep: var(--ms-c-bg, #072620);
+  --ms-mint: var(--ms-c-acc, #59e5b5);
+  --ms-ink: var(--ms-c-ink, #ffffff);
+  --ms-muted: color-mix(in srgb, var(--ms-ink) 74%, transparent);
+  --ms-glass: color-mix(in srgb, var(--ms-c-tile, var(--ms-deep)) 62%, transparent);
+  --ms-glass-line: color-mix(in srgb, var(--ms-ink) 18%, transparent);
+}
+.mihrab-screen.has-custom-colors .mihrab-screen__bg {
+  background:
+    radial-gradient(90% 70% at 85% 0%, color-mix(in srgb, var(--ms-mint) 20%, transparent), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--ms-mint) 14%, transparent), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--ms-deep) 82%, #ffffff), var(--ms-deep) 72%);
+}
+.mihrab-screen.has-custom-colors .mihrab-screen__tile.is-next {
+  background: linear-gradient(170deg, color-mix(in srgb, var(--ms-mint) 28%, var(--ms-c-tile, var(--ms-deep))), color-mix(in srgb, var(--ms-mint) 16%, var(--ms-c-tile, var(--ms-deep))));
+  border-color: color-mix(in srgb, var(--ms-mint) 70%, transparent);
+}
+.mihrab-screen.has-image.has-custom-colors .mihrab-screen__tile {
+  background: color-mix(in srgb, var(--ms-c-tile, var(--ms-deep)) 76%, transparent);
+  border-color: color-mix(in srgb, var(--ms-ink) 22%, transparent);
+  backdrop-filter: blur(12px);
+}
+.mihrab-screen.has-image.has-custom-colors .mihrab-screen__tile.is-next {
+  background: color-mix(in srgb, var(--ms-mint) 26%, var(--ms-c-tile, var(--ms-deep)));
+  border-color: var(--ms-mint);
+}
+.mihrab-screen.has-image.has-custom-colors .mihrab-screen__next {
+  background: color-mix(in srgb, var(--ms-c-tile, var(--ms-deep)) 80%, transparent);
+  border-color: color-mix(in srgb, var(--ms-ink) 22%, transparent);
+  backdrop-filter: blur(12px);
+}
+.mihrab-screen.has-custom-colors .mihrab-screen__news {
+  background: color-mix(in srgb, var(--ms-c-news, var(--ms-deep)) 86%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
+  .mihrab-screen.is-now .mihrab-screen__big-count,
+  .mihrab-screen.is-now .mihrab-screen__iqama-view,
   .mihrab-screen.is-now .mihrab-screen__big-label { animation: none; }
   .mihrab-screen__news-track { animation: none !important; }
+  .mihrab-screen__adhkar-body { transition: none; }
+  .mihrab-screen__adhkar-bar > span { transition: none; }
+  .mihrab-screen__slides::before,
+  .mihrab-screen__slides::after,
+  .mihrab-screen__slide-orn i,
+  .mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-img,
+  .mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-copy::after,
+  .mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-orn,
+  .mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-title,
+  .mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-rule,
+  .mihrab-screen__slide-stage.is-enter .mihrab-screen__slide-text,
+  .mihrab-screen[data-state="slides"] .mihrab-screen__slides,
+  .mihrab-screen__word,
+  .mihrab-screen__slide-copy,
+  .mihrab-screen__slide-copy::before,
+  .mihrab-screen__slide-copy::after,
+  .mihrab-screen__slide-img { animation: none !important; }
+  .mihrab-screen__slide-stage { transition: none; }
 }

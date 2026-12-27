@@ -47,7 +47,7 @@ Every attribute is optional and overrides the saved settings for that one card.
 
 The card shows the Mihrab logo by default. To hide it, use `logo="none"`; to show your mosque's or site's logo
 instead, give the URL of an image (square images look best). The same choice is in **Settings → Mihrab Prayer
-Times → Card logo**, which applies to every card and widget. The line “Powered by Mihrab Prayer - mihrabhub.com”
+Times → Card logo**, which applies to every card and widget. The line “Powered by MihrabHub - mihrabhub.com”
 is separate and stays.
 
 ```
@@ -154,5 +154,5 @@ is the unmodified [Mihrab Prayer](https://github.com/mihrabhub/mihrab-prayer) en
 ([licenses/](licenses/)). The names “MihrabHub” and “Mihrab Prayer” and the logo are not licensed; see
 [licenses/TRADEMARKS.md](licenses/TRADEMARKS.md). Details: [COPYING.md](COPYING.md).
 
-The card and the screen show “Powered by Mihrab Prayer - mihrabhub.com”. The license does not require it, but we ask
+The card and the screen show “Powered by MihrabHub - mihrabhub.com”. The license does not require it, but we ask
 you to keep it: it tells users where the times come from and keeps this waqf known.

@@ -1,7 +1,7 @@
 {
  "dir": "ltr",
- "locale": "bn-u-nu-latn",
- "hijri": "bn-u-ca-islamic-umalqura-nu-latn",
+ "locale": "bn-BD-u-nu-beng",
+ "hijri": "bn-BD-u-ca-islamic-umalqura-nu-beng",
  "fajr": "ফজর",
  "sunrise": "সূর্যোদয়",
  "dhuhr": "যোহর",
@@ -17,8 +17,8 @@
  "adhanOf": "{p}-এর আজান বাকি",
  "sunriseIn": "সূর্যোদয় বাকি",
  "iqama": "ইকামত",
- "iqamaIn": "ইকামত বাকি",
- "iqamaNow": "ইকামতের সময়",
+ "iqamaIn": "{p}-এর ইকামত বাকি",
+ "iqamaNow": "{p} নামাজের ইকামতের সময় হয়েছে",
  "fullscreen": "পূর্ণ স্ক্রিন",
  "nojs": "নামাজের সময় দেখতে JavaScript চালু করুন।",
  "error": "নামাজের সময় হিসাব করা যায়নি। প্লাগইন সেটিংসে স্থানাঙ্ক ও টাইম জোন যাচাই করুন।"

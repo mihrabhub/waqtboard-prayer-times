@@ -17,8 +17,8 @@
  "adhanOf": "Azan {p} dalam",
  "sunriseIn": "Terbit dalam",
  "iqama": "Ikamah",
- "iqamaIn": "Ikamah dalam",
- "iqamaNow": "Waktunya ikamah",
+ "iqamaIn": "Iqamah {p} dalam",
+ "iqamaNow": "Waktunya iqamah shalat {p}",
  "fullscreen": "Layar penuh",
  "nojs": "Aktifkan JavaScript untuk melihat jadwal salat.",
  "error": "Jadwal salat tidak dapat dihitung. Periksa koordinat dan zona waktu di pengaturan plugin."

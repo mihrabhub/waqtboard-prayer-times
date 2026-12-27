@@ -17,8 +17,8 @@
  "adhanOf": "Adhan de {p} en",
  "sunriseIn": "Amanecer en",
  "iqama": "Iqama",
- "iqamaIn": "Iqama en",
- "iqamaNow": "Hora de la iqama",
+ "iqamaIn": "Iqama de {p} en",
+ "iqamaNow": "Hora del iqama de {p}",
  "fullscreen": "Pantalla completa",
  "nojs": "Activa JavaScript para ver los horarios de oración.",
  "error": "No se pudieron calcular los horarios de oración. Revisa las coordenadas y la zona horaria en los ajustes del plugin."
