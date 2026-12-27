@@ -3,8 +3,10 @@
  * Plugin Name: Mihrab Prayer Times
  * Plugin URI:  https://mihrabhub.com/prayer/library
  * Description: Fast, 100% offline Islamic prayer times widget and shortcode calibrated against official national calendars in 23 countries, with a full global astronomical solver.
- * Version:     2.0.0
- * Author:      MihrabHub
+ * Version:           2.0.0
+ * Requires at least: 5.8
+ * Requires PHP:      7.4
+ * Author:            MihrabHub
  * Author URI:  https://mihrabhub.com
  * Text Domain: mihrab-prayer-times
  * License:     GPL-2.0-or-later
@@ -812,6 +814,7 @@ function mihrab_prayer_settings_page() {
 					<?php
 					$csv_info = mihrab_prayer_parse_csv( $opts['custom_csv'] ?? '' );
 					$csv_tag  = $csv_info['count'] > 0
+						/* translators: %d: number of valid timetable days. */
 						? sprintf( _n( '%d day', '%d days', $csv_info['count'], 'mihrab-prayer-times' ), $csv_info['count'] )
 						: __( 'Off', 'mihrab-prayer-times' );
 					?>
@@ -844,11 +847,14 @@ function mihrab_prayer_settings_page() {
 								<?php if ( $csv_info['count'] > 0 || $csv_info['rejected'] > 0 ) : ?>
 									<p class="mpa-csvinfo">
 										<?php
+										/* translators: %d: number of accepted timetable days. */
 										$parts = array( sprintf( __( '%d valid days accepted.', 'mihrab-prayer-times' ), $csv_info['count'] ) );
 										if ( $csv_info['rejected'] > 0 ) {
+											/* translators: %d: number of rejected timetable rows. */
 											$parts[] = sprintf( __( '%d rejected (engine fallback).', 'mihrab-prayer-times' ), $csv_info['rejected'] );
 										}
 										if ( $csv_info['missing_cells'] > 0 ) {
+											/* translators: %d: number of missing or unreadable timetable cells. */
 											$parts[] = sprintf( __( '%d empty/unreadable cells calculated by engine.', 'mihrab-prayer-times' ), $csv_info['missing_cells'] );
 										}
 										if ( $csv_info['has_hijri'] ) {
@@ -1046,7 +1052,13 @@ function mihrab_prayer_settings_page() {
 						</div>
 						<div class="mpa-diag__row">
 							<span><?php esc_html_e( 'Calculation engine', 'mihrab-prayer-times' ); ?></span>
-							<span class="mpa-diag__badge is-ok"><?php echo esc_html( $is_cal ? sprintf( __( 'Calibrated (%s)', 'mihrab-prayer-times' ), $cc_upper ) : __( 'Global solver', 'mihrab-prayer-times' ) ); ?></span>
+							<?php
+							$engine_label = $is_cal
+								/* translators: %s: two-letter country code. */
+								? sprintf( __( 'Calibrated (%s)', 'mihrab-prayer-times' ), $cc_upper )
+								: __( 'Global solver', 'mihrab-prayer-times' );
+							?>
+							<span class="mpa-diag__badge is-ok"><?php echo esc_html( $engine_label ); ?></span>
 						</div>
 						<div class="mpa-diag__row">
 							<span><?php esc_html_e( 'Background images', 'mihrab-prayer-times' ); ?></span>

@@ -576,6 +576,9 @@ function mihrab_screen_standalone() {
 	}
 	$atts = array();
 	foreach ( mihrab_screen_attribute_keys() as $key ) {
+		if ( 'credit' === $key ) {
+			continue;
+		}
 		if ( isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$atts[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
@@ -680,12 +683,16 @@ function mihrab_screen_settings_section() {
 	$slides_presets = mihrab_screen_sanitize_presets( $s['slides_presets'] ?? '[]' );
 	$slides_cnt    = count( $slides_arr );
 	$slides_tag = $slides_on
-		? ( $slides_cnt > 0 ? sprintf( _n( '%d slide', '%d slides', $slides_cnt, 'mihrab-prayer-times' ), $slides_cnt ) : __( 'On', 'mihrab-prayer-times' ) )
+		? ( $slides_cnt > 0
+			/* translators: %d: number of announcement slides. */
+			? sprintf( _n( '%d slide', '%d slides', $slides_cnt, 'mihrab-prayer-times' ), $slides_cnt )
+			: __( 'On', 'mihrab-prayer-times' ) )
 		: __( 'Off', 'mihrab-prayer-times' );
 	$has_text   = ( '' !== trim( (string) $s['news'] ) || '' !== trim( (string) $s['mosque_note'] ) || '' !== trim( (string) $s['date_note'] ) );
 	$bg_cnt     = count( mihrab_screen_sanitize_backgrounds( $s['background'] ?? '' ) );
 	$has_scol   = ( '' !== $s['color_bg'] || '' !== $s['color_accent'] || '' !== $s['color_text'] || '' !== $s['color_tiles'] || '' !== $s['color_news'] );
 	$look_tag   = $bg_cnt > 0
+		/* translators: %d: number of background images. */
 		? sprintf( _n( '%d image', '%d images', $bg_cnt, 'mihrab-prayer-times' ), $bg_cnt )
 		: ( $has_scol ? __( 'Custom', 'mihrab-prayer-times' ) : __( 'Default', 'mihrab-prayer-times' ) );
 	?>
