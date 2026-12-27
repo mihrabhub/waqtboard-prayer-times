@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Mihrab Prayer Times
- * Plugin URI:  https://mihrabhub.com/prayer/library
+ * Plugin URI:  https://mihrabhub.com/en/dev/mihrab-prayer/wordpress/
  * Description: Fast, 100% offline Islamic prayer times widget and shortcode calibrated against official national calendars in 23 countries, with a full global astronomical solver.
  * Version:           2.0.0
  * Requires at least: 5.8
