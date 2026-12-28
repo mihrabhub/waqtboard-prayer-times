@@ -116,6 +116,50 @@
       if (ttRaw) { var ttParsed = JSON.parse(ttRaw); if (ttParsed && typeof ttParsed === 'object') timetable = ttParsed; }
     } catch (e) { timetable = null; }
 
+    function resolveCsvHijri(tt, dayStr) {
+      if (!tt || !dayStr) return '';
+      if (tt[dayStr] && tt[dayStr].hijri) return String(tt[dayStr].hijri);
+      var keys = Object.keys(tt).sort();
+      var anchorDate = '';
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i] < dayStr && tt[keys[i]] && tt[keys[i]].hijri) anchorDate = keys[i];
+      }
+      if (!anchorDate || !/^\d{4}-\d{2}-\d{2}$/.test(anchorDate) || !/^\d{4}-\d{2}-\d{2}$/.test(dayStr)) return '';
+      var ap = anchorDate.split('-'), dp = dayStr.split('-');
+      var diffDays = Math.round((Date.UTC(+dp[0], +dp[1] - 1, +dp[2]) - Date.UTC(+ap[0], +ap[1] - 1, +ap[2])) / 86400000);
+      if (diffDays <= 0) return '';
+      var raw = String(tt[anchorDate].hijri).trim();
+      var arD = '٠١٢٣٤٥٦٧٨٩', faD = '۰۱۲۳۴۵۶۷۸۹';
+      var isAr = /[٠-٩]/.test(raw), isFa = !isAr && /[۰-۹]/.test(raw);
+      var toAscii = function (s) {
+        return s.replace(/[٠-٩]/g, function (c) { return String(arD.indexOf(c)); })
+                .replace(/[۰-۹]/g, function (c) { return String(faD.indexOf(c)); });
+      };
+      var fmtDay = function (n, padLen) {
+        var s = String(n);
+        while (padLen && s.length < padLen) s = '0' + s;
+        if (isAr) return s.replace(/\d/g, function (c) { return arD.charAt(+c); });
+        if (isFa) return s.replace(/\d/g, function (c) { return faD.charAt(+c); });
+        return s;
+      };
+      var norm = toAscii(raw);
+      var m = norm.match(/^(\d{4})([\/\-])(\d{1,2})\2(\d{1,2})$/);
+      if (m) {
+        var aDay1 = +m[4], tDay1 = aDay1 + diffDays;
+        if (aDay1 < 1 || aDay1 > 29 || tDay1 > 29) return '';
+        var p1 = raw.match(/^(.*?)(\d+|[٠-٩]+|[۰-۹]+)$/);
+        return p1 ? p1[1] + fmtDay(tDay1, m[4].length) : '';
+      }
+      var m2 = norm.match(/^(\d{1,2})([\/\-]\d{1,2}[\/\-]\d{4}|\s+.+)$/);
+      if (m2) {
+        var aDay2 = +m2[1], tDay2 = aDay2 + diffDays;
+        if (aDay2 < 1 || aDay2 > 29 || tDay2 > 29) return '';
+        var p2 = raw.match(/^(\d+|[٠-٩]+|[۰-۹]+)([\s\S]*)$/);
+        return p2 ? fmtDay(tDay2, m2[1].length) + p2[2] : '';
+      }
+      return '';
+    }
+
     var cache = {};
     function timesFor(day) {
       if (!cache[day]) {
@@ -211,7 +255,7 @@
 
       if (renderedDay !== today && els.date) {
         var g = dateFmt.format(now);
-        var csvHijri = (timetable && timetable[today] && timetable[today].hijri) ? String(timetable[today].hijri) : '';
+        var csvHijri = resolveCsvHijri(timetable, today);
         var h = csvHijri ? csvHijri : (hijriFmt ? hijriFmt.format(new Date(now.getTime() + hijriShift)) : '');
         if (!csvHijri && lang === 'bn') h = h.replace(/যুগ\s*$/, 'হিজরি');
         els.date.textContent = h ? g + ' · ' + h : g;
