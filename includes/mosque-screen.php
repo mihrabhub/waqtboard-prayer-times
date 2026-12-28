@@ -576,9 +576,6 @@ function mihrab_screen_standalone() {
 	}
 	$atts = array();
 	foreach ( mihrab_screen_attribute_keys() as $key ) {
-		if ( 'credit' === $key ) {
-			continue;
-		}
 		if ( isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$atts[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
